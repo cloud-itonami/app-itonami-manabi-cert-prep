@@ -3,16 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.17.1",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mts",
+    "test": "node --test test/*.test.mts",
+    "check:types": "tsc --noEmit -p tsconfig.json",
     "tauri": "tauri",
-    "build:desktop": "node scripts/tauri-build.mjs build --no-bundle",
-    "build:desktop:debug": "node scripts/tauri-build.mjs build --debug --no-bundle",
-    "build:android": "node scripts/tauri-build.mjs android build --debug --apk --target aarch64",
-    "build:android:x86": "node scripts/tauri-build.mjs android build --debug --apk --target x86_64"
+    "build:desktop": "node scripts/tauri-build.mts build --no-bundle",
+    "build:desktop:debug": "node scripts/tauri-build.mts build --debug --no-bundle",
+    "build:android": "node scripts/tauri-build.mts android build --debug --apk --target aarch64",
+    "build:android:x86": "node scripts/tauri-build.mts android build --debug --apk --target x86_64"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "3.0.0-alpha.6"
+    "@tauri-apps/cli": "3.0.0-alpha.6",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
   }
 }

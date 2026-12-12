@@ -3,17 +3,29 @@
   "version": "0.1.0-r0-scaffold-only",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=22.18 <25"
+  },
   "description": "manabi cert_prep adherent-facing knowledge-domain study PWA for CISA/CISSP. R0 scaffold; W0+W1 = static UI only, no LLM. Per ADR-2605264400 (sub-charter under manabi master ADR-2605261045). License: Apache-2.0 + etzhayyim Charter Compliance Rider v2.0.",
   "license": "Apache-2.0",
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "hygiene": "node scripts/hygiene.mts",
+    "build": "pnpm --filter manabi-cert-prep-tauri run build",
+    "osdk:build-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology run build:sdk",
+    "osdk:generate": "pnpm --filter @itonami/manabi-cert-prep-ontology run generate:sdk",
+    "osdk:verify-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology run check:sdk",
+    "osdk:validate": "pnpm run osdk:build-sdk && node osdk/cli.mts validate",
+    "osdk:test": "pnpm --filter @itonami/manabi-cert-prep-ontology run test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json && pnpm --filter @itonami/manabi-cert-prep-ontology run check:types && pnpm --filter manabi-cert-prep-tauri run check:types",
+    "test": "vitest run && pnpm --filter manabi-cert-prep-tauri run test",
+    "check": "pnpm run hygiene && pnpm run build && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:validate && pnpm run osdk:test && pnpm run test",
     "dev": "wrangler dev"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.0.0",
-    "@types/node": "^25.9.1",
-    "typescript": "^6.0.2",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3",
     "vitest": "^4.1.0"
   }
 }

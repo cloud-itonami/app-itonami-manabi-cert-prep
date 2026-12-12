@@ -42,15 +42,15 @@ test("router: Back/Forward restore the saved scroll; a new navigation goes to it
   assert.deepEqual(scrollTargetFor({ scroll: "2500" }, ""), { kind: "top" });
 });
 
-const strip = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, "").replace(/<[^>]+>/gu, " ").replace(/\s+/gu, " ").trim();
-const bodyOf = (html) => /<body[^>]*>([\s\S]*)<\/body>/iu.exec(html)[1];
+const strip = (html: string): string => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/giu, "").replace(/<[^>]+>/gu, " ").replace(/\s+/gu, " ").trim();
+const bodyOf = (html: string): string => /<body[^>]*>([\s\S]*)<\/body>/iu.exec(html)![1];
 
 test("the real build is one document that keeps every page's text, with unique ids and no dead links", () => {
   const outDir = mkdtempSync(path.join(tmpdir(), "tauri-spa-"));
   const out = path.join(outDir, "dist");
   const spaOverride = path.join(here, `.build/test-spa-${process.pid}.override.conf.json`);
   try {
-    execFileSync(process.execPath, [path.join(here, "scripts/build.mjs")], { env: { ...process.env, TAURI_DIST: out, TAURI_OVERRIDE_CONF: spaOverride }, stdio: "pipe" });
+    execFileSync(process.execPath, [path.join(here, "scripts/build.mts")], { env: { ...process.env, TAURI_DIST: out, TAURI_OVERRIDE_CONF: spaOverride }, stdio: "pipe" });
   } finally {
     rmSync(spaOverride, { force: true });
     rmSync(`${spaOverride}.owned.sha256`, { force: true });
@@ -61,11 +61,17 @@ test("the real build is one document that keeps every page's text, with unique i
   const sections = [...doc.matchAll(/<section data-page="([^"]+)" data-title="([^"]*)"( hidden)?>([\s\S]*?)<\/section>/gu)];
   assert.deepEqual(new Set(sections.map((m) => m[1])), pages);
   assert.deepEqual(sections.filter((m) => !m[3]).map((m) => m[1]), ["/index.html"], "only the start page is visible at first");
-  const sources = { "/index.html": "../public/index.html", "/domains.html": "../public/domains.html", "/history.html": "../public/history.html",
-    "/study/cisa.html": "../public/study/cisa.html", "/study/cissp.html": "../public/study/cissp.html", "/bot.html": "src/bot/bot.html" };
+  const sources: Record<string, string> = {
+    "/index.html": "../public/index.html",
+    "/domains.html": "../public/domains.html",
+    "/history.html": "../public/history.html",
+    "/study/cisa.html": "../public/study/cisa.html",
+    "/study/cissp.html": "../public/study/cissp.html",
+    "/bot.html": "src/bot/bot.html",
+  };
   for (const m of sections) {
     const source = readFileSync(path.join(here, sources[m[1]]), "utf8");
-    assert.equal(m[2], /<title>([^<]*)<\/title>/u.exec(source)[1], `${m[1]} title`);
+    assert.equal(m[2], /<title>([^<]*)<\/title>/u.exec(source)![1], `${m[1]} title`);
     let text = strip(m[4]);
     if (m[1] === "/index.html") text = text.replace(/^(.*?)bot /u, "$1"); // the build adds the bot link to the start page's nav
     assert.equal(text, strip(bodyOf(source)), `${m[1]} text`);
@@ -89,6 +95,6 @@ test("folding fails closed on a page without <body> or with an inline script", (
     mkdirSync(path.join(dir, "in"));
     writeFileSync(path.join(dir, "in/index.html"), "<html><head></head><body><nav></nav></body></html>");
     writeFileSync(path.join(dir, "in/other.html"), page);
-    assert.throws(() => execFileSync(process.execPath, [path.join(here, "scripts/build.mjs")], { env: { ...process.env, STATIC_SRC: path.join(dir, "in"), TAURI_DIST: path.join(dir, "out"), BOT_PAGE: "0" }, stdio: "pipe" }), /tauri build/u, label);
+    assert.throws(() => execFileSync(process.execPath, [path.join(here, "scripts/build.mts")], { env: { ...process.env, STATIC_SRC: path.join(dir, "in"), TAURI_DIST: path.join(dir, "out"), BOT_PAGE: "0" }, stdio: "pipe" }), /tauri build/u, label);
   }
 });

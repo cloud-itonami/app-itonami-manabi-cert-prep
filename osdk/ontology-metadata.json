@@ -1,0 +1,2522 @@
+{
+  "actionTypes": {
+    "issue-domain-mastery-attestation": {
+      "apiName": "issue-domain-mastery-attestation",
+      "description": "",
+      "displayName": "Issue Domain Mastery Attestation",
+      "operations": [
+        {
+          "objectTypeApiName": "DomainMasteryAttestation",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "attestationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttestationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "certPathway": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertPathway",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "cisa",
+                    "value": "cisa"
+                  },
+                  {
+                    "displayName": "cissp",
+                    "value": "cissp"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "credentialClaimedAttested": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CredentialClaimedAttested",
+          "required": true,
+          "typeClasses": []
+        },
+        "demonstrationArtifactCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DemonstrationArtifactCid",
+          "required": true,
+          "typeClasses": []
+        },
+        "demonstrationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DemonstrationType",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "concept-explanation-recorded",
+                    "value": "concept-explanation-recorded"
+                  },
+                  {
+                    "displayName": "scenario-walkthrough-recorded",
+                    "value": "scenario-walkthrough-recorded"
+                  },
+                  {
+                    "displayName": "peer-discussion-witnessed",
+                    "value": "peer-discussion-witnessed"
+                  },
+                  {
+                    "displayName": "self-paced-question-set-completed",
+                    "value": "self-paced-question-set-completed"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "issuedAtUtc": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAtUtc",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "subjectDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubjectDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "witnessCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WitnessCount",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.issue-domain-mastery-attestation",
+      "status": "ACTIVE"
+    },
+    "record-cert-prep-session": {
+      "apiName": "record-cert-prep-session",
+      "description": "",
+      "displayName": "Record Cert Prep Session",
+      "operations": [
+        {
+          "objectTypeApiName": "CertPrepSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "certPathway": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertPathway",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "cisa",
+                    "value": "cisa"
+                  },
+                  {
+                    "displayName": "cissp",
+                    "value": "cissp"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "conceptCountReviewed": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ConceptCountReviewed",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hasEncryptedDetailEnvelope": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasEncryptedDetailEnvelope",
+          "required": true,
+          "typeClasses": []
+        },
+        "learnerAgeBucket": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LearnerAgeBucket",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "minor",
+                    "value": "minor"
+                  },
+                  {
+                    "displayName": "adult",
+                    "value": "adult"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "learnerDidOrPseudonym": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LearnerDidOrPseudonym",
+          "required": true,
+          "typeClasses": []
+        },
+        "questionSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuestionSource",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "synthetic-baien-generated",
+                    "value": "synthetic-baien-generated"
+                  },
+                  {
+                    "displayName": "user-imported-personal-only",
+                    "value": "user-imported-personal-only"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "sessionDurationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SessionDurationMinutes",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionStartUtc": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SessionStartUtc",
+          "required": true,
+          "typeClasses": []
+        },
+        "timerModeOptedIn": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "TimerModeOptedIn",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-cert-prep-session",
+      "status": "ACTIVE"
+    },
+    "register-question-provenance": {
+      "apiName": "register-question-provenance",
+      "description": "",
+      "displayName": "Register Question Provenance",
+      "operations": [
+        {
+          "objectTypeApiName": "QuestionSourceProvenance",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "provenanceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProvenanceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "questionSource": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuestionSource",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "synthetic-baien-generated",
+                    "value": "synthetic-baien-generated"
+                  },
+                  {
+                    "displayName": "user-imported-personal-only",
+                    "value": "user-imported-personal-only"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "r2PersonalImportBlocked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "R2PersonalImportBlocked",
+          "required": true,
+          "typeClasses": []
+        },
+        "seedDigestSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SeedDigestSha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "upstreamLexiconCommit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UpstreamLexiconCommit",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "vendorItemReproduced": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "VendorItemReproduced",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-question-provenance",
+      "status": "ACTIVE"
+    },
+    "register-study-domain": {
+      "apiName": "register-study-domain",
+      "description": "",
+      "displayName": "Register Study Domain",
+      "operations": [
+        {
+          "objectTypeApiName": "StudyDomain",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "certPathway": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertPathway",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "cisa",
+                    "value": "cisa"
+                  },
+                  {
+                    "displayName": "cissp",
+                    "value": "cissp"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "conceptCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ConceptCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "externalVendorAffiliated": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ExternalVendorAffiliated",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "localStateSchema": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LocalStateSchema",
+          "required": true,
+          "typeClasses": []
+        },
+        "passRatePredictorEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PassRatePredictorEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-study-domain",
+      "status": "ACTIVE"
+    },
+    "verify-manabi-charter-gate": {
+      "apiName": "verify-manabi-charter-gate",
+      "description": "",
+      "displayName": "Verify Manabi Charter Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "ManabiCharterGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "adrReference": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdrReference",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "evaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EvaluatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "executionPlane": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionPlane",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "21mbp-node24",
+                    "value": "21mbp-node24"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "failureReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FailureReason",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateCode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "MCP1",
+                    "value": "MCP1"
+                  },
+                  {
+                    "displayName": "MCP2",
+                    "value": "MCP2"
+                  },
+                  {
+                    "displayName": "MCP3",
+                    "value": "MCP3"
+                  },
+                  {
+                    "displayName": "MCP4",
+                    "value": "MCP4"
+                  },
+                  {
+                    "displayName": "MCP5",
+                    "value": "MCP5"
+                  },
+                  {
+                    "displayName": "MCP6",
+                    "value": "MCP6"
+                  },
+                  {
+                    "displayName": "MCP7",
+                    "value": "MCP7"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gateId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateId",
+          "required": true,
+          "typeClasses": []
+        },
+        "gateTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "invariantSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InvariantSummary",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Verdict",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        }
+      },
+      "rid": "ri.action.verify-manabi-charter-gate",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "ManabiCertPrepGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero unreviewed egress).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "ManabiCertPrepGovernedArtifact",
+      "description": "Common interface for cloud-itonami/app-itonami-manabi-cert-prep objects governed under charter gates MCP1-MCP7, ADR-2605264400, ADR-2605261045, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
+      "displayName": "Manabi Cert Prep Governed Artifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero unreviewed egress).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance status.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.ManabiCertPrepGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.ManabiCertPrepGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CertPrepSession": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "studyDomain",
+          "cardinality": "ONE",
+          "displayName": "Study Domain",
+          "foreignKeyPropertyApiName": "domainId",
+          "linkTypeRid": "ri.StudyDomain.study-domain-to-session.CertPrepSession",
+          "objectTypeApiName": "StudyDomain",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "provenances",
+          "cardinality": "MANY",
+          "displayName": "Question Source Provenance",
+          "linkTypeRid": "ri.CertPrepSession.session-to-provenance.QuestionSourceProvenance",
+          "objectTypeApiName": "QuestionSourceProvenance",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sessionAttestations",
+          "cardinality": "MANY",
+          "displayName": "Session Mastery Attestation",
+          "linkTypeRid": "ri.CertPrepSession.session-to-attestation.DomainMasteryAttestation",
+          "objectTypeApiName": "DomainMasteryAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CertPrepSession",
+        "datasources": [],
+        "description": "Per-session cert_prep attestation aligned with com.etzhayyim.manabi.certPrepSession (G6 learnerAgeBucket, G10 opt-in timer, G15 zero pass-rate fields, G16 closed questionSource enum).",
+        "displayName": "Cert Prep Session",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "sessionId",
+        "properties": {
+          "certPathway": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertPathway",
+            "rid": "ri.CertPrepSession.certPathway",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptCountReviewed": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ConceptCountReviewed",
+            "rid": "ri.CertPrepSession.conceptCountReviewed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.CertPrepSession.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CertPrepSession.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CertPrepSession.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CertPrepSession.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasEncryptedDetailEnvelope": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasEncryptedDetailEnvelope",
+            "rid": "ri.CertPrepSession.hasEncryptedDetailEnvelope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "learnerAgeBucket": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LearnerAgeBucket",
+            "rid": "ri.CertPrepSession.learnerAgeBucket",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "learnerDidOrPseudonym": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LearnerDidOrPseudonym",
+            "rid": "ri.CertPrepSession.learnerDidOrPseudonym",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "questionSource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuestionSource",
+            "rid": "ri.CertPrepSession.questionSource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionDurationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SessionDurationMinutes",
+            "rid": "ri.CertPrepSession.sessionDurationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.CertPrepSession.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStartUtc": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionStartUtc",
+            "rid": "ri.CertPrepSession.sessionStartUtc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "timerModeOptedIn": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "TimerModeOptedIn",
+            "rid": "ri.CertPrepSession.timerModeOptedIn",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CertPrepSession.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CertPrepSession",
+        "status": "ACTIVE",
+        "titleProperty": "sessionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DomainMasteryAttestation": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "targetDomain",
+          "cardinality": "ONE",
+          "displayName": "Target Study Domain",
+          "foreignKeyPropertyApiName": "domainId",
+          "linkTypeRid": "ri.StudyDomain.study-domain-to-attestation.DomainMasteryAttestation",
+          "objectTypeApiName": "StudyDomain",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "originSession",
+          "cardinality": "ONE",
+          "displayName": "Origin Cert Prep Session",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.CertPrepSession.session-to-attestation.DomainMasteryAttestation",
+          "objectTypeApiName": "CertPrepSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DomainMasteryAttestation",
+        "datasources": [],
+        "description": "Replayable self-paced competence demonstration aligned with com.etzhayyim.manabi.domainMasteryAttestation (G7+N12/N13 credentialClaimedAttested const false).",
+        "displayName": "Domain Mastery Attestation",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "attestationId",
+        "properties": {
+          "attestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttestationId",
+            "rid": "ri.DomainMasteryAttestation.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certPathway": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertPathway",
+            "rid": "ri.DomainMasteryAttestation.certPathway",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialClaimedAttested": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CredentialClaimedAttested",
+            "rid": "ri.DomainMasteryAttestation.credentialClaimedAttested",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "demonstrationArtifactCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DemonstrationArtifactCid",
+            "rid": "ri.DomainMasteryAttestation.demonstrationArtifactCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "demonstrationType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DemonstrationType",
+            "rid": "ri.DomainMasteryAttestation.demonstrationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.DomainMasteryAttestation.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DomainMasteryAttestation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DomainMasteryAttestation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DomainMasteryAttestation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuedAtUtc": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAtUtc",
+            "rid": "ri.DomainMasteryAttestation.issuedAtUtc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.DomainMasteryAttestation.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subjectDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubjectDid",
+            "rid": "ri.DomainMasteryAttestation.subjectDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DomainMasteryAttestation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "witnessCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WitnessCount",
+            "rid": "ri.DomainMasteryAttestation.witnessCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DomainMasteryAttestation",
+        "status": "ACTIVE",
+        "titleProperty": "attestationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ManabiCharterGate": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "gateReceipts",
+          "cardinality": "MANY",
+          "displayName": "Manabi Gate Receipt",
+          "linkTypeRid": "ri.ManabiCharterGate.manabi-charter-gate-to-receipt.ManabiGateReceipt",
+          "objectTypeApiName": "ManabiGateReceipt",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ManabiCharterGate",
+        "datasources": [],
+        "description": "Programmatic constitutional gate evaluation record (MCP1-MCP7) enforcing zero-.sh/.mjs, Green-Cross W1 boundary, Credential Cards, port 8788 isolation, ADR-2605264400 invariants, Tauri CSP/PINS parity, and deterministic OSDK parity.",
+        "displayName": "Manabi Charter Gate",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "properties": {
+          "adrReference": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdrReference",
+            "rid": "ri.ManabiCharterGate.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ManabiCharterGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EvaluatedAt",
+            "rid": "ri.ManabiCharterGate.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ManabiCharterGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.ManabiCharterGate.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "failureReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FailureReason",
+            "rid": "ri.ManabiCharterGate.failureReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateCode",
+            "rid": "ri.ManabiCharterGate.gateCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.ManabiCharterGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateTitle",
+            "rid": "ri.ManabiCharterGate.gateTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ManabiCharterGate.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "invariantSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InvariantSummary",
+            "rid": "ri.ManabiCharterGate.invariantSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ManabiCharterGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verdict",
+            "rid": "ri.ManabiCharterGate.verdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ManabiCharterGate",
+        "status": "ACTIVE",
+        "titleProperty": "gateCode"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ManabiGateReceipt": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "charterGate",
+          "cardinality": "ONE",
+          "displayName": "Manabi Charter Gate",
+          "foreignKeyPropertyApiName": "gateId",
+          "linkTypeRid": "ri.ManabiCharterGate.manabi-charter-gate-to-receipt.ManabiGateReceipt",
+          "objectTypeApiName": "ManabiCharterGate",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ManabiGateReceipt",
+        "datasources": [],
+        "description": "Immutable SHA-256 verification receipt linked to a ManabiCharterGate evaluation across 21mbp Node 24 and Awai VM Linux aarch64.",
+        "displayName": "Manabi Gate Receipt",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "receiptId",
+        "properties": {
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ManabiGateReceipt.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evidenceDigestSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvidenceDigestSha256",
+            "rid": "ri.ManabiGateReceipt.evidenceDigestSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "evidenceSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvidenceSummary",
+            "rid": "ri.ManabiGateReceipt.evidenceSummary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ManabiGateReceipt.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionPlane": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionPlane",
+            "rid": "ri.ManabiGateReceipt.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateCode",
+            "rid": "ri.ManabiGateReceipt.gateCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gateId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GateId",
+            "rid": "ri.ManabiGateReceipt.gateId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ManabiGateReceipt.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptId",
+            "rid": "ri.ManabiGateReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RecordedAt",
+            "rid": "ri.ManabiGateReceipt.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ManabiGateReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verdict",
+            "rid": "ri.ManabiGateReceipt.verdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ManabiGateReceipt",
+        "status": "ACTIVE",
+        "titleProperty": "receiptId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "QuestionSourceProvenance": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceSession",
+          "cardinality": "ONE",
+          "displayName": "Source Cert Prep Session",
+          "foreignKeyPropertyApiName": "sessionId",
+          "linkTypeRid": "ri.CertPrepSession.session-to-provenance.QuestionSourceProvenance",
+          "objectTypeApiName": "CertPrepSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "QuestionSourceProvenance",
+        "datasources": [],
+        "description": "Deterministic provenance proof for synthetic-baien-generated or user-imported-personal-only items confirming zero official vendor past-question reproduction (G16) and R2 import lock.",
+        "displayName": "Question Source Provenance",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "provenanceId",
+        "properties": {
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.QuestionSourceProvenance.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.QuestionSourceProvenance.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.QuestionSourceProvenance.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "provenanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProvenanceId",
+            "rid": "ri.QuestionSourceProvenance.provenanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "questionSource": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuestionSource",
+            "rid": "ri.QuestionSourceProvenance.questionSource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "r2PersonalImportBlocked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "R2PersonalImportBlocked",
+            "rid": "ri.QuestionSourceProvenance.r2PersonalImportBlocked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "seedDigestSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SeedDigestSha256",
+            "rid": "ri.QuestionSourceProvenance.seedDigestSha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.QuestionSourceProvenance.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "upstreamLexiconCommit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UpstreamLexiconCommit",
+            "rid": "ri.QuestionSourceProvenance.upstreamLexiconCommit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.QuestionSourceProvenance.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "vendorItemReproduced": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "VendorItemReproduced",
+            "rid": "ri.QuestionSourceProvenance.vendorItemReproduced",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.QuestionSourceProvenance.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.QuestionSourceProvenance",
+        "status": "ACTIVE",
+        "titleProperty": "provenanceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "StudyDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "ManabiCertPrepGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sessions",
+          "cardinality": "MANY",
+          "displayName": "Cert Prep Session",
+          "linkTypeRid": "ri.StudyDomain.study-domain-to-session.CertPrepSession",
+          "objectTypeApiName": "CertPrepSession",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "attestations",
+          "cardinality": "MANY",
+          "displayName": "Domain Mastery Attestation",
+          "linkTypeRid": "ri.StudyDomain.study-domain-to-attestation.DomainMasteryAttestation",
+          "objectTypeApiName": "DomainMasteryAttestation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "StudyDomain",
+        "datasources": [],
+        "description": "Knowledge domain within CISA (D1-D5) or CISSP (D1-D8) Common Body of Knowledge under ADR-2605264400 (G15 no pass-rate predictor, G17 no exam-vendor affiliation).",
+        "displayName": "Study Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "certPathway": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertPathway",
+            "rid": "ri.StudyDomain.certPathway",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ConceptCount",
+            "rid": "ri.StudyDomain.conceptCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.StudyDomain.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayTitle",
+            "rid": "ri.StudyDomain.displayTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainCode",
+            "rid": "ri.StudyDomain.domainCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.StudyDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.StudyDomain.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.StudyDomain.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "externalVendorAffiliated": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ExternalVendorAffiliated",
+            "rid": "ri.StudyDomain.externalVendorAffiliated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.StudyDomain.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "localStateSchema": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LocalStateSchema",
+            "rid": "ri.StudyDomain.localStateSchema",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passRatePredictorEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PassRatePredictorEnabled",
+            "rid": "ri.StudyDomain.passRatePredictorEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.StudyDomain.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.StudyDomain.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.StudyDomain",
+        "status": "ACTIVE",
+        "titleProperty": "displayTitle"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiManabiCertPrep",
+    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-manabi-cert-prep: StudyDomain -> CertPrepSession -> QuestionSourceProvenance & DomainMasteryAttestation, MCP1-MCP7 charter gates, and gate receipts under ADR-2605264400, ADR-2605261045, ADR-2608130100, and ADR-0093.",
+    "displayName": "Manabi Cert Prep Governed Study Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-manabi-cert-prep-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero unreviewed egress).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance status.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
