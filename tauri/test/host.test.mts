@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { clientRuntimeConnectSrc, clientRuntimeProblems } from "../vendor/kotoba-client-runtime.js";
-import { descriptor, requestedCapabilities } from "../src/descriptor.mjs";
+import { descriptor, requestedCapabilities } from "../src/descriptor.mts";
 import {
   OVERRIDE_CONF_REL,
   assertOwnedOverrideConfFile,
@@ -14,12 +14,12 @@ import {
   overrideOwnershipMarkerPath,
   resolveOverrideConfPath,
   validateBotsOriginOverride,
-} from "../scripts/bots-origin.mjs";
-import { planTauriBuild } from "../scripts/tauri-build.mjs";
+} from "../scripts/bots-origin.mts";
+import { planTauriBuild } from "../scripts/tauri-build.mts";
 
 const here = fileURLToPath(new URL("../", import.meta.url));
 let testConfSeq = 0;
-const nextBuildOverrideRel = (label) => `.build/test-host-${label}-${process.pid}-${++testConfSeq}.override.conf.json`;
+const nextBuildOverrideRel = (label: string): string => `.build/test-host-${label}-${process.pid}-${++testConfSeq}.override.conf.json`;
 const fixture = () => {
   const dir = mkdtempSync(path.join(tmpdir(), "tauri-fixture-"));
   mkdirSync(path.join(dir, "in/sub"), { recursive: true });
@@ -32,14 +32,14 @@ const fixture = () => {
     out: path.join(dir, "out"),
   };
 };
-const build = (src, out, extraEnv = {}) => {
+const build = (src: string, out: string, extraEnv: Record<string, string> = {}) => {
   const hasExplicitOverride = Object.hasOwn(extraEnv, "TAURI_OVERRIDE_CONF");
   const autoOverrideRel = nextBuildOverrideRel("fx");
   const autoOverridePath = path.join(here, autoOverrideRel);
   try {
     return execFileSync(
       process.execPath,
-      [path.join(here, "scripts/build.mjs")],
+      [path.join(here, "scripts/build.mts")],
       {
         env: {
           ...process.env,
@@ -70,7 +70,7 @@ test("build folds the pages into one document with a CSP derived from the descri
   build(src, out);
   for (const page of ["index.html"]) {
     const html = readFileSync(path.join(out, page), "utf8");
-    const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+    const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)![1];
     assert.match(csp, /default-src 'none'/);
     assert.match(csp, /script-src 'self'(;|$)/);
     assert.match(csp, /connect-src 'self' https:\/\/bots\.itonami\.cloud ipc: http:\/\/ipc\.localhost/);
@@ -81,7 +81,7 @@ test("build folds the pages into one document with a CSP derived from the descri
   // One document (KOTOBA-159): the other page is folded in as a hidden section.
   assert.match(readFileSync(path.join(out, "index.html"), "utf8"), /<section data-page="\/sub\/page\.html" data-title="" hidden>/);
   assert.equal(existsSync(path.join(out, "sub/page.html")), false);
-  const release = JSON.parse(readFileSync(path.join(out, "release.json"), "utf8"));
+  const release = JSON.parse(readFileSync(path.join(out, "release.json"), "utf8")) as { files: Record<string, string> };
   assert.ok(release.files["host.js"] && release.files["runtime.js"] && release.files["descriptor.json"]);
 });
 
@@ -100,13 +100,14 @@ test("build fails closed on a missing entry page, an inline script or an existin
 test("host refuses undeclared cross-origin requests without touching the network and passes same-origin ones", async () => {
   const { src, out } = fixture();
   build(src, out);
-  const calls = [];
+  const calls: string[] = [];
   let consentOpens = 0;
-  let onConsentOpen = null;
-  globalThis.location = new URL("https://tauri.localhost/index.html");
-  globalThis.fetch = async (input) => { calls.push(String(input)); return { ok: true }; };
-  const listeners = [];
-  const makeNode = (tag) => {
+  let onConsentOpen: (() => void) | null = null;
+  const g = globalThis as unknown as Record<string, unknown>;
+  g.location = new URL("https://tauri.localhost/index.html");
+  g.fetch = async (input: unknown) => { calls.push(String(input)); return { ok: true }; };
+  const listeners: Array<[string, (event: unknown) => void]> = [];
+  const makeNode = (tag: string) => {
     const node = {
       tagName: String(tag).toUpperCase(),
       style: {},
@@ -128,9 +129,9 @@ test("host refuses undeclared cross-origin requests without touching the network
     };
     return node;
   };
-  globalThis.document = {
+  g.document = {
     defaultView: { performance: { now: () => 0 }, MouseEvent: class {} },
-    addEventListener: (type, fn) => listeners.push([type, fn]),
+    addEventListener: (type: string, fn: (event: unknown) => void) => listeners.push([type, fn]),
     createElement: makeNode,
     body: { append() {} },
     head: { append() {} },
@@ -141,7 +142,7 @@ test("host refuses undeclared cross-origin requests without touching the network
   await assert.rejects(() => fetch("https://evil.example/x", { method: "POST", body: "secret" }), TypeError);
   assert.deepEqual(calls, ["/local.json"]);
   assert.equal(consentOpens, 0);
-  const click = listeners.find(([type]) => type === "click")[1];
+  const click = listeners.find(([type]) => type === "click")![1];
   let prevented = false;
   click({ target: { closest: () => ({ getAttribute: () => "https://example.com/out" }) }, preventDefault: () => { prevented = true; } });
   assert.equal(prevented, true);
@@ -203,12 +204,15 @@ test("host refuses undeclared cross-origin requests without touching the network
   assert.equal(prevented, true);
 });
 
-test("ZB12-001: tauri.conf.json declares a non-null CSP aligned with descriptor.mjs and fails closed on drift", () => {
-  const conf = JSON.parse(readFileSync(path.join(here, "src-tauri/tauri.conf.json"), "utf8"));
+test("ZB12-001: tauri.conf.json declares a non-null CSP aligned with descriptor.mts and fails closed on drift", () => {
+  const conf = JSON.parse(readFileSync(path.join(here, "src-tauri/tauri.conf.json"), "utf8")) as {
+    app?: { security?: { csp?: string } };
+  };
   const csp = conf?.app?.security?.csp;
   assert.equal(typeof csp, "string", "app.security.csp must not be null");
+  const cspStr = csp as string;
   const directives = Object.fromEntries(
-    csp.split(";").map((d) => d.trim()).filter(Boolean).map((d) => {
+    cspStr.split(";").map((d) => d.trim()).filter(Boolean).map((d) => {
       const i = d.indexOf(" ");
       return i < 0 ? [d, ""] : [d.slice(0, i), d.slice(i + 1)];
     }),
@@ -227,13 +231,14 @@ test("ZB12-001: tauri.conf.json declares a non-null CSP aligned with descriptor.
 
   // Negative controls: build fails closed if native tauri.conf.json is missing, has csp: null,
   // drifted connect-src, missing frame-ancestors, or mismatched core directive.
-  for (const [label, badConfContent] of [
+  const badConfs: Array<[string, string | null]> = [
     ["missing config file", null],
     ["null csp", JSON.stringify({ app: { security: { csp: null } } })],
-    ["drifted connect-src", JSON.stringify({ app: { security: { csp: csp.replace("https://bots.itonami.cloud", "https://evil.example") } } })],
-    ["missing frame-ancestors", JSON.stringify({ app: { security: { csp: csp.replace("; frame-ancestors 'none'", "") } } })],
-    ["unsafe script-src", JSON.stringify({ app: { security: { csp: csp.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'") } } })],
-  ]) {
+    ["drifted connect-src", JSON.stringify({ app: { security: { csp: cspStr.replace("https://bots.itonami.cloud", "https://evil.example") } } })],
+    ["missing frame-ancestors", JSON.stringify({ app: { security: { csp: cspStr.replace("; frame-ancestors 'none'", "") } } })],
+    ["unsafe script-src", JSON.stringify({ app: { security: { csp: cspStr.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'") } } })],
+  ];
+  for (const [label, badConfContent] of badConfs) {
     const f = fixture();
     const badConf = path.join(f.dir, "tauri.conf.json");
     if (badConfContent !== null) writeFileSync(badConf, badConfContent);
@@ -272,14 +277,15 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
   }
 
   // 2. Wrapper blocks MANABI_BOTS_ORIGIN on --release, signing, non-debug builds, and explicit --config
-  for (const [label, args] of [
+  const blockedArgCases: Array<[string, string[]]> = [
     ["explicit --release", ["android", "build", "--debug", "--release", "--apk"]],
     ["release desktop without --debug", ["build", "--no-bundle"]],
     ["release android without --debug", ["android", "build", "--apk"]],
     ["--aab bundle", ["android", "build", "--debug", "--aab"]],
     ["--sign flag", ["android", "build", "--debug", "--sign"]],
     ["explicit --config conflict", ["android", "build", "--debug", "--config", "other.json"]],
-  ]) {
+  ];
+  for (const [label, args] of blockedArgCases) {
     assert.throws(
       () => planTauriBuild(args, { MANABI_BOTS_ORIGIN: "https://127.0.0.1:18089" }),
       /forbidden|cannot combine/u,
@@ -289,7 +295,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
   const relDir = mkdtempSync(path.join(tmpdir(), "tauri-wrap-rel-"));
   const relOverrideRel = nextBuildOverrideRel("rel");
   assert.throws(
-    () => execFileSync(process.execPath, [path.join(here, "scripts/tauri-build.mjs"), "android", "build", "--release", "--apk"], {
+    () => execFileSync(process.execPath, [path.join(here, "scripts/tauri-build.mts"), "android", "build", "--release", "--apk"], {
       env: {
         ...process.env,
         MANABI_BOTS_ORIGIN: "https://127.0.0.1:18089",
@@ -316,7 +322,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
 
   // Unsafe / non-owned TAURI_OVERRIDE_CONF targets (including package.json, PINS.json, tsconfig.json,
   // paths outside .build/, wrong suffix, traversal, and symlinks) are rejected fail-closed by
-  // resolveOverrideConfPath, planTauriBuild, and build.mjs — and existing files stay byte-identical
+  // resolveOverrideConfPath, planTauriBuild, and build.mts — and existing files stay byte-identical
   // across BOTH debug override builds AND normal non-override builds.
   const unsafeDir = mkdtempSync(path.join(tmpdir(), "tauri-unsafe-conf-"));
   const unsafeDist = path.join(unsafeDir, "dist");
@@ -364,7 +370,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
         TAURI_OVERRIDE_CONF: badTarget,
       }),
       /tauri build/u,
-      `build.mjs (override) rejects ${label}`,
+      `build.mts (override) rejects ${label}`,
     );
     assert.throws(
       () => build(f.src, unsafeDist, {
@@ -372,7 +378,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
         TAURI_OVERRIDE_CONF: badTarget,
       }),
       /tauri build/u,
-      `build.mjs (default) rejects ${label}`,
+      `build.mts (default) rejects ${label}`,
     );
   }
   assert.equal(readFileSync(pkgJsonPath, "utf8"), pkgJsonBefore, "tauri/package.json must remain byte-identical");
@@ -497,7 +503,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
   try {
     const dryOverrideOut = execFileSync(
       process.execPath,
-      [path.join(here, "scripts/tauri-build.mjs"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
+      [path.join(here, "scripts/tauri-build.mts"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
       {
         env: {
           ...process.env,
@@ -509,7 +515,12 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
         encoding: "utf8",
       },
     );
-    const dryOverridePlan = JSON.parse(dryOverrideOut.trim().split("\n").at(-1));
+    const dryOverridePlan = JSON.parse(dryOverrideOut.trim().split("\n").at(-1)!) as {
+      overrideOrigin: string | null;
+      overrideConfig: string | null;
+      overrideConfigPath: string | null;
+      tauriArgs: string[];
+    };
     assert.equal(dryOverridePlan.overrideOrigin, "https://127.0.0.1:18089");
     assert.equal(dryOverridePlan.overrideConfig, overrideRel);
     assert.equal(dryOverridePlan.overrideConfigPath, overridePath);
@@ -522,8 +533,8 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
     assert.equal(readFileSync(path.join(here, "src-tauri/tauri.conf.json"), "utf8"), prodConfBefore, "tauri.conf.json remains immutable");
 
     const html = readFileSync(path.join(distDir, "index.html"), "utf8");
-    const metaCsp = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-    const overrideConf = JSON.parse(readFileSync(overridePath, "utf8"));
+    const metaCsp = html.match(/Content-Security-Policy" content="([^"]+)"/)![1];
+    const overrideConf = JSON.parse(readFileSync(overridePath, "utf8")) as { app?: { security?: { csp?: string } } };
     assert.deepEqual(
       nativeCspParityProblems({
         nativeCsp: overrideConf?.app?.security?.csp,
@@ -535,13 +546,13 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
       "HTML <meta> CSP and override native CSP must match 100%",
     );
 
-    // 4. Regression: `npm run build:desktop:debug` dry-run with custom .build/<name>.override.conf.json
+    // 4. Regression: `pnpm run build:desktop:debug` dry-run with custom .build/<name>.override.conf.json
     //    generates ONLY the custom file, passes that exact path to --config (not the default),
     //    and the file referenced by --config exists on disk with matching CSP.
     const defaultConfPath = path.resolve(here, OVERRIDE_CONF_REL);
     const defaultExistedBefore = existsSync(defaultConfPath);
-    const npmBin = process.platform === "win32" ? "npm.cmd" : "npm";
-    const desktopDryOut = execFileSync(npmBin, ["run", "--silent", "build:desktop:debug"], {
+    const pnpmBin = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+    const desktopDryOut = execFileSync(pnpmBin, ["run", "--silent", "build:desktop:debug"], {
       cwd: here,
       env: {
         ...process.env,
@@ -552,7 +563,9 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
       },
       encoding: "utf8",
     });
-    const desktopPlan = JSON.parse(desktopDryOut.trim().split("\n").at(-1));
+    const desktopPlan = JSON.parse(desktopDryOut.trim().split("\n").at(-1)!) as {
+      tauriArgs: string[];
+    };
     const configFlagIdx = desktopPlan.tauriArgs.indexOf("--config");
     assert.ok(configFlagIdx >= 0, "tauriArgs must include --config");
     const passedConfigArg = desktopPlan.tauriArgs[configFlagIdx + 1];
@@ -563,8 +576,8 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
     assert.equal(existsSync(resolvedPassedConfig), true, "file referenced by --config must exist on disk");
     assert.equal(existsSync(defaultConfPath), defaultExistedBefore, "default override path must not be created when custom path is used");
     const desktopHtml = readFileSync(path.join(desktopDist, "index.html"), "utf8");
-    const desktopMetaCsp = desktopHtml.match(/Content-Security-Policy" content="([^"]+)"/)[1];
-    const desktopConfJson = JSON.parse(readFileSync(resolvedPassedConfig, "utf8"));
+    const desktopMetaCsp = desktopHtml.match(/Content-Security-Policy" content="([^"]+)"/)![1];
+    const desktopConfJson = JSON.parse(readFileSync(resolvedPassedConfig, "utf8")) as { app?: { security?: { csp?: string } } };
     assert.deepEqual(
       nativeCspParityProblems({
         nativeCsp: desktopConfJson?.app?.security?.csp,
@@ -584,7 +597,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
     const markerBefore = readFileSync(overrideOwnershipMarkerPath(overridePath), "utf8");
     const dryOverwriteOut = execFileSync(
       process.execPath,
-      [path.join(here, "scripts/tauri-build.mjs"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
+      [path.join(here, "scripts/tauri-build.mts"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
       {
         env: {
           ...process.env,
@@ -596,7 +609,9 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
         encoding: "utf8",
       },
     );
-    const dryOverwritePlan = JSON.parse(dryOverwriteOut.trim().split("\n").at(-1));
+    const dryOverwritePlan = JSON.parse(dryOverwriteOut.trim().split("\n").at(-1)!) as {
+      overrideOrigin: string | null;
+    };
     assert.equal(dryOverwritePlan.overrideOrigin, "https://127.0.0.1:18090");
     assert.match(readFileSync(overridePath, "utf8"), /https:\/\/127\.0\.0\.1:18090/u);
     assert.notEqual(readFileSync(overrideOwnershipMarkerPath(overridePath), "utf8"), markerBefore);
@@ -604,7 +619,7 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
 
     const dryDefaultOut = execFileSync(
       process.execPath,
-      [path.join(here, "scripts/tauri-build.mjs"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
+      [path.join(here, "scripts/tauri-build.mts"), "android", "build", "--debug", "--apk", "--target", "x86_64"],
       {
         env: {
           ...process.env,
@@ -616,7 +631,11 @@ test("TAURI-CSP-02: MANABI_BOTS_ORIGIN validation, release block, override CSP p
         encoding: "utf8",
       },
     );
-    const dryDefaultPlan = JSON.parse(dryDefaultOut.trim().split("\n").at(-1));
+    const dryDefaultPlan = JSON.parse(dryDefaultOut.trim().split("\n").at(-1)!) as {
+      overrideOrigin: string | null;
+      overrideConfig: string | null;
+      tauriArgs: string[];
+    };
     assert.equal(dryDefaultPlan.overrideOrigin, null);
     assert.equal(dryDefaultPlan.overrideConfig, null);
     assert.deepEqual(dryDefaultPlan.tauriArgs, ["android", "build", "--debug", "--apk", "--target", "x86_64"]);

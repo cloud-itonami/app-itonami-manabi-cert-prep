@@ -2,7 +2,7 @@
 // Ensures:
 //   1. MANABI_BOTS_ORIGIN overrides are strictly validated and NEVER allowed on
 //      release or signing builds (desktop/android builds without --debug fail).
-//   2. `scripts/build.mjs` runs first to generate dist/ and, when overridden,
+//   2. `scripts/build.mts` runs first to generate dist/ and, when overridden,
 //      `.build/tauri.override.conf.json` (or removes any stale override when unset).
 //   3. For overridden debug builds, `--config .build/tauri.override.conf.json` is
 //      passed to the Tauri CLI so the native asset-protocol CSP matches HTML 100%.
@@ -15,13 +15,20 @@ import {
   overrideOwnershipMarkerPath,
   resolveOverrideConfPath,
   validateBotsOriginOverride,
-} from "./bots-origin.mjs";
+} from "./bots-origin.mts";
 
 const here = fileURLToPath(new URL("../", import.meta.url));
 
 const FORBIDDEN_OVERRIDE_FLAG_RE = /^(--release|--aab|--sign|--keystore(?:=|$)|--keystore-password(?:=|$)|--key-alias(?:=|$)|--key-password(?:=|$)|--bundles(?:=|$))$/u;
 
-export function isReleaseOrSigningArgs(args) {
+export interface TauriBuildPlan {
+  overrideOrigin: string | null;
+  overrideConfigArg: string;
+  overrideConfigPath: string;
+  tauriArgs: string[];
+}
+
+export function isReleaseOrSigningArgs(args: readonly string[]): boolean {
   if (args.some((arg) => FORBIDDEN_OVERRIDE_FLAG_RE.test(arg))) return true;
   const hasBuildSubcommand = args.includes("build");
   const hasDebugFlag = args.includes("--debug") || args.includes("-d");
@@ -29,7 +36,10 @@ export function isReleaseOrSigningArgs(args) {
   return false;
 }
 
-export function planTauriBuild(args, env = process.env) {
+export function planTauriBuild(
+  args: readonly string[],
+  env: Record<string, string | undefined> = process.env,
+): TauriBuildPlan {
   const allowEmulatorHost = env.MANABI_BOTS_ALLOW_EMULATOR_HOST === "1";
   const overrideOrigin = validateBotsOriginOverride(env.MANABI_BOTS_ORIGIN, { allowEmulatorHost });
   const distDir = path.resolve(env.TAURI_DIST ?? path.join(here, "dist"));
@@ -54,23 +64,23 @@ export function planTauriBuild(args, env = process.env) {
   return { overrideOrigin, overrideConfigArg, overrideConfigPath, tauriArgs };
 }
 
-function resolveTauriBinary() {
+function resolveTauriBinary(): string {
   const localBin = path.join(here, "node_modules", ".bin", process.platform === "win32" ? "tauri.cmd" : "tauri");
   return existsSync(localBin) ? localBin : "tauri";
 }
 
-function main() {
+function main(): void {
   const args = process.argv.slice(2);
-  let plan;
+  let plan: TauriBuildPlan;
   try {
     plan = planTauriBuild(args, process.env);
   } catch (err) {
-    console.error(`tauri build wrapper: ${err.message}`);
+    console.error(`tauri build wrapper: ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);
   }
 
   // Run the static frontend build (writes or cleans the resolved override config and verifies parity).
-  execFileSync(process.execPath, [path.join(here, "scripts/build.mjs")], {
+  execFileSync(process.execPath, [path.join(here, "scripts/build.mts")], {
     cwd: here,
     env: process.env,
     stdio: "inherit",
@@ -81,7 +91,7 @@ function main() {
     try {
       owned = assertOwnedOverrideConfFile(plan.overrideConfigPath);
     } catch (err) {
-      console.error(`tauri build wrapper: ${err.message}`);
+      console.error(`tauri build wrapper: ${err instanceof Error ? err.message : String(err)}`);
       process.exit(1);
     }
     if (!owned) {

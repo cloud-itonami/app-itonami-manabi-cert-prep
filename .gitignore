@@ -1,5 +1,7 @@
 node_modules/
 .wrangler/
 dist/
+osdk/sdk/dist/
+tauri/dist/
 *.log
 .DS_Store

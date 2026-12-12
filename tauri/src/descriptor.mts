@@ -2,9 +2,23 @@
 // Every external operation must be declared here with consent "each-operation"; anything
 // not declared is refused by the host and blocked by the CSP derived from this file.
 // The only operations are the two public reads of the paired education bot.
-import { operations } from "./bot-domain.mjs";
+import { operations, type BotOperation } from "./bot-domain.mts";
 
-export const descriptor = {
+export interface ClientRuntimeDescriptor {
+  schema: "kotoba.app.client-runtime.v1";
+  target: "browser";
+  profile: "trusted-page-v1";
+  entry: "index.html";
+  "local-state": {
+    adapter: "localstorage";
+    schema: "manabi-cert-prep.sessions.v1";
+    version: 1;
+  };
+  workers: never[];
+  operations: BotOperation[];
+}
+
+export const descriptor: ClientRuntimeDescriptor = {
   "schema": "kotoba.app.client-runtime.v1",
   "target": "browser",
   "profile": "trusted-page-v1",
@@ -18,4 +32,6 @@ export const descriptor = {
   "operations": operations
 };
 
-export const requestedCapabilities = (d) => [...new Set(d.operations.map((o) => o.capability))];
+export const requestedCapabilities = (d: Pick<ClientRuntimeDescriptor, "operations">): string[] => [
+  ...new Set(d.operations.map((o) => o.capability)),
+];

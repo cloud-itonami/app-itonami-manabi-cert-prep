@@ -1,6 +1,6 @@
 // Zone B-12 remediation tests (ZB12-014, ZB12-002, ZB12-003, ZB12-015):
 //   - ZB12-014: public/calm.js zero-innerHTML XSS safety + R2 personalMaterialImport boundary
-//   - ZB12-003: sessions.v1 schema/version alignment between calm.js and tauri/src/descriptor.mjs
+//   - ZB12-003: sessions.v1 schema/version alignment between calm.js and tauri/src/descriptor.mts
 //   - ZB12-002: R1_ACTIVE_NSIDS provenance alignment and fail-closed /xrpc/ NSID enforcement
 //   - ZB12-015: fail-closed R1 phase gate and MURAKUMO_LITELLM_GATEWAY_URL validation
 
@@ -13,7 +13,7 @@ import { PWA_ROOT, readLexicon } from "./_lexicons";
 import handler, { R1_UNLOCKED_PHASE_GATE, validateGatewayUrl } from "../src/app";
 
 const CALM_JS_PATH = join(PWA_ROOT, "public", "calm.js");
-const DESCRIPTOR_PATH = join(PWA_ROOT, "tauri", "src", "descriptor.mjs");
+const DESCRIPTOR_PATH = join(PWA_ROOT, "tauri", "src", "descriptor.mts");
 const WRANGLER_PATH = join(PWA_ROOT, "wrangler.jsonc");
 
 interface MockElement {
@@ -287,7 +287,7 @@ describe("ZB12-014 — calm.js safe DOM rendering (no innerHTML) & R2 personalMa
 });
 
 describe("ZB12-003 — sessions.v1 schema alignment and versioned envelope validation", () => {
-  it("calm.js local-state schema and version match tauri/src/descriptor.mjs", () => {
+  it("calm.js local-state schema and version match tauri/src/descriptor.mts", () => {
     const calmSrc = readFileSync(CALM_JS_PATH, "utf-8");
     const descSrc = readFileSync(DESCRIPTOR_PATH, "utf-8");
     const calmSchema = calmSrc.match(/LOCAL_STATE_SCHEMA\s*=\s*"([^"]+)"/)?.[1];

@@ -5,21 +5,32 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as d from "../src/bot-domain.mjs";
-import { descriptor, requestedCapabilities } from "../src/descriptor.mjs";
+import * as d from "../src/bot-domain.mts";
+import { descriptor, requestedCapabilities } from "../src/descriptor.mts";
 import { clientEndpointAllowsRequest, clientRuntimeConnectSrc } from "../vendor/kotoba-client-runtime.js";
 
 const here = fileURLToPath(new URL("../", import.meta.url));
-const json = (rel) => JSON.parse(readFileSync(path.join(here, rel), "utf8"));
-const clone = (x) => structuredClone(x);
-const profile = json("../profiles/business-bot-profile.json");
+function json<T = any>(rel: string): T {
+  return JSON.parse(readFileSync(path.join(here, rel), "utf8")) as T;
+}
+function clone<T>(x: T): T {
+  return structuredClone(x);
+}
+const profile = json<any>("../profiles/business-bot-profile.json");
 // Real public responses captured on 2026-11-18 from https://bots.itonami.cloud.
-const businesses = json("test/fixtures/businesses-20261118.json");
-const feed7310 = json("test/fixtures/activity-7310-20261118.json");
-const reason = (fn) => { try { fn(); } catch (e) { return e.reason; } return null; };
+const businesses = json<any>("test/fixtures/businesses-20261118.json");
+const feed7310 = json<any>("test/fixtures/activity-7310-20261118.json");
+const reason = (fn: () => unknown): string | null => {
+  try {
+    fn();
+  } catch (e) {
+    return e instanceof d.Refused ? e.reason : null;
+  }
+  return null;
+};
 
 // A launched 8569 row built from a real row, for the cases the live list cannot show yet.
-const launchedList = (botPatch = {}) => {
+const launchedList = (botPatch: Record<string, unknown> = {}) => {
   const row = clone(businesses.data[0]);
   row.business.id = d.blueprintId;
   Object.assign(row.bot, botPatch);
@@ -30,13 +41,14 @@ test("bundled profile is the unchanged 8569 entry with provenance", () => {
   assert.deepEqual(d.profileProblems(profile), []);
   assert.equal(profile.profile.business_blueprint.isic_rev5, "8569");
   assert.equal(profile.profile.business_blueprint.governor, "learner-safety-governor");
-  for (const [mutate, problem] of [
+  const mutations: Array<[(p: any) => void, string]> = [
     [(p) => { p.profile.mission.domain_family = "labor"; }, "domain-family"],
     [(p) => { p.profile.business_blueprint.id = "cloud-itonami-isic-6399"; }, "blueprint"],
     [(p) => { p.provenance.revision = "main"; }, "provenance"],
     [(p) => { p.profile.money.allowed_services.push("openai"); }, "allowed-services"],
     [(p) => { p.profile.health_rule.fail_closed = false; }, "health-rule"],
-  ]) {
+  ];
+  for (const [mutate, problem] of mutations) {
     const p = clone(profile); mutate(p);
     assert.ok(d.profileProblems(p).includes(problem), problem);
   }
@@ -90,7 +102,7 @@ test("activity feed: real feed parses newest-first and bounded; mismatches are r
 });
 
 test("only the two declared GET routes are allowed; CSP equals the runtime derivation", () => {
-  const allowed = (url, method) => descriptor.operations.some((o) => clientEndpointAllowsRequest(o.endpoint, url, method));
+  const allowed = (url: string, method: string) => descriptor.operations.some((o) => clientEndpointAllowsRequest(o.endpoint, url, method));
   assert.ok(allowed(d.assignmentsUrl(), "GET"));
   assert.ok(allowed(d.activityUrl("business-8569-x"), "GET"));
   assert.equal(allowed(d.assignmentsUrl(), "POST"), false);
@@ -107,7 +119,7 @@ test("only the two declared GET routes are allowed; CSP equals the runtime deriv
   const stubOut = path.join(stubDir, "dist");
   const stubOverride = path.join(here, `.build/test-bot-stub-${process.pid}.override.conf.json`);
   try {
-    execFileSync(process.execPath, [path.join(here, "scripts/build.mjs")], {
+    execFileSync(process.execPath, [path.join(here, "scripts/build.mts")], {
       env: { ...process.env, TAURI_DIST: out, TAURI_OVERRIDE_CONF: botDefaultOverride },
       stdio: "pipe",
     });
@@ -120,13 +132,13 @@ test("only the two declared GET routes are allowed; CSP equals the runtime deriv
     assert.equal(existsSync(path.join(out, "bot.html")), false);
     assert.match(readFileSync(path.join(out, "index.html"), "utf8"), /<a href="\/bot\.html">bot<\/a>/u);
     assert.deepEqual(json(path.relative(here, path.join(out, "bot-profile.json"))), profile);
-    const release = JSON.parse(readFileSync(path.join(out, "release.json"), "utf8"));
+    const release = JSON.parse(readFileSync(path.join(out, "release.json"), "utf8")) as { files: Record<string, string> };
     for (const f of ["bot.js", "bot-domain.js", "bot-profile.json", "spa.js"]) assert.ok(release.files[f], f);
 
     // Build-time override: MANABI_BOTS_ORIGIN points the bundle at a local stub;
     // the committed default stays production (checked above + by import below).
     assert.equal(d.botsOrigin, "https://bots.itonami.cloud");
-    execFileSync(process.execPath, [path.join(here, "scripts/build.mjs")],
+    execFileSync(process.execPath, [path.join(here, "scripts/build.mts")],
       { env: { ...process.env, TAURI_DIST: stubOut, TAURI_OVERRIDE_CONF: stubOverride, MANABI_BOTS_ORIGIN: "https://127.0.0.1:18089" }, stdio: "pipe" });
     const stubDomain = readFileSync(path.join(stubOut, "bot-domain.js"), "utf8");
     assert.match(stubDomain, /export const botsOrigin = "https:\/\/127\.0\.0\.1:18089";/u);
@@ -134,9 +146,9 @@ test("only the two declared GET routes are allowed; CSP equals the runtime deriv
     assert.match(stubHtml, /connect-src 'self' https:\/\/127\.0\.0\.1:18089 ipc: http:\/\/ipc\.localhost;/u);
     assert.match(stubHtml, /接続先: https:\/\/127\.0\.0\.1:18089/u);
     assert.doesNotMatch(stubHtml, /bots\.itonami\.cloud/u);
-    const stubDesc = JSON.parse(readFileSync(path.join(stubOut, "descriptor.json"), "utf8"));
+    const stubDesc = JSON.parse(readFileSync(path.join(stubOut, "descriptor.json"), "utf8")) as { operations: Array<{ endpoint: { origin: string } }> };
     assert.ok(stubDesc.operations.every((o) => o.endpoint.origin === "https://127.0.0.1:18089"));
-    const stubNativeConf = JSON.parse(readFileSync(stubOverride, "utf8"));
+    const stubNativeConf = JSON.parse(readFileSync(stubOverride, "utf8")) as { app: { security: { csp: string } } };
     assert.match(stubNativeConf.app.security.csp, /connect-src 'self' https:\/\/127\.0\.0\.1:18089 ipc: http:\/\/ipc\.localhost;/u);
   } finally {
     rmSync(botDefaultOverride, { force: true });
@@ -150,7 +162,7 @@ test("ZB12-011: health checkpoint-stale exact 2x intervalMs boundary and negativ
   const now = Date.parse("2026-11-18T12:00:00Z");
   const interval = 3_600_000;
   const okEvent = [{ at: now - 1000, error: null }];
-  const makeRunning = (cp) => d.assignment(launchedList({ status: "running", last_checkpoint_at: cp, interval_ms: interval }));
+  const makeRunning = (cp: number | null) => d.assignment(launchedList({ status: "running", last_checkpoint_at: cp, interval_ms: interval }));
 
   // Exact 2x intervalMs boundaries
   assert.equal(d.health(makeRunning(now), okEvent, now).verdict, "healthy", "elapsed === 0");
@@ -167,7 +179,8 @@ test("ZB12-011: health checkpoint-stale exact 2x intervalMs boundary and negativ
 
   // health() fails closed on negative, future (negative elapsed), or non-finite timestamps
   const base = makeRunning(now - 60_000);
-  for (const [label, a, t] of [
+  assert.equal(base.state, "launched");
+  const cases: Array<[string, d.BotAssignment, number]> = [
     ["negative checkpoint", { ...base, lastCheckpointAt: -1 }, now],
     ["negative nowMs", base, -1],
     ["both negative small diff", { ...base, lastCheckpointAt: -100 }, -50],
@@ -177,7 +190,8 @@ test("ZB12-011: health checkpoint-stale exact 2x intervalMs boundary and negativ
     ["Infinity nowMs", base, Number.POSITIVE_INFINITY],
     ["zero intervalMs", { ...base, intervalMs: 0 }, now],
     ["negative intervalMs", { ...base, intervalMs: -1000 }, now],
-  ]) {
+  ];
+  for (const [label, a, t] of cases) {
     const h = d.health(a, okEvent, t);
     assert.equal(h.verdict, "unhealthy", label);
     assert.ok(h.reasons.includes("checkpoint-stale"), `${label}: ${JSON.stringify(h.reasons)}`);
@@ -185,13 +199,13 @@ test("ZB12-011: health checkpoint-stale exact 2x intervalMs boundary and negativ
 });
 
 test("ZB12-012: bot-domain rejects >128-char, dot-segment, unicode, and confusable-origin bot IDs", () => {
-  const allowed = (url, method = "GET") => descriptor.operations.some((o) => clientEndpointAllowsRequest(o.endpoint, url, method));
+  const allowed = (url: string, method = "GET") => descriptor.operations.some((o) => clientEndpointAllowsRequest(o.endpoint, url, method));
   const maxValid = "a".repeat(128);
   assert.equal(d.safeId(maxValid), true);
   assert.equal(d.activityUrl(maxValid), `${d.botsOrigin}${d.activityPrefix}${maxValid}/activity`);
   assert.equal(allowed(d.activityUrl(maxValid)), true);
 
-  const rejectedIds = [
+  const rejectedIds: Array<[string, string]> = [
     ["empty", ""],
     ["129 chars", "a".repeat(129)],
     ["200 chars", "b".repeat(200)],
@@ -229,7 +243,7 @@ test("ZB12-012: bot-domain rejects >128-char, dot-segment, unicode, and confusab
   }
 
   // Route-level checks: >128-char, extra path segments, and confusable origins are rejected by the descriptor endpoint
-  for (const [label, url] of [
+  const badUrls: Array<[string, string]> = [
     ["129-char bot_id", `${d.botsOrigin}${d.activityPrefix}${"a".repeat(129)}/activity`],
     ["200-char bot_id", `${d.botsOrigin}${d.activityPrefix}${"a".repeat(200)}/activity`],
     ["wrong suffix under prefix", `${d.botsOrigin}${d.activityPrefix}business-8569-x/other`],
@@ -243,14 +257,15 @@ test("ZB12-012: bot-domain rejects >128-char, dot-segment, unicode, and confusab
     ["credentials on real origin", "https://user:pass@bots.itonami.cloud/v1/grok-bots/businesses"],
     ["scheme downgrade", "http://bots.itonami.cloud/v1/grok-bots/businesses"],
     ["port confusion", "https://bots.itonami.cloud:8443/v1/grok-bots/businesses"],
-  ]) {
+  ];
+  for (const [label, url] of badUrls) {
     assert.equal(allowed(url, "GET"), false, `endpoint must reject ${label}`);
   }
 });
 
 test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds", async () => {
   // Exact maxResponseBytes boundary (262144 accepted, 262145 rejected)
-  const makeJsonOfBytes = (targetBytes) => {
+  const makeJsonOfBytes = (targetBytes: number) => {
     const prefix = '{"v":"';
     const suffix = '"}';
     return prefix + "a".repeat(targetBytes - prefix.length - suffix.length) + suffix;
@@ -258,7 +273,8 @@ test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds
   const exactPayload = makeJsonOfBytes(d.maxResponseBytes);
   assert.equal(Buffer.byteLength(exactPayload, "utf8"), d.maxResponseBytes);
   const exactRes = new Response(exactPayload, { status: 200, headers: { "content-length": String(d.maxResponseBytes) } });
-  assert.equal((await d.readBoundedJson(exactRes)).v.length, d.maxResponseBytes - 8);
+  const exactParsed = (await d.readBoundedJson(exactRes)) as { v: string };
+  assert.equal(exactParsed.v.length, d.maxResponseBytes - 8);
 
   const overPayload = makeJsonOfBytes(d.maxResponseBytes + 1);
   assert.equal(Buffer.byteLength(overPayload, "utf8"), d.maxResponseBytes + 1);
@@ -285,6 +301,7 @@ test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds
     status: 200,
     headers: new Headers({ "content-length": String(d.maxResponseBytes + 1) }),
     body: { cancel: async () => { cancelledDeclared = true; }, getReader: () => { throw new Error("must not read"); } },
+    text: async () => "",
   }), /response too large/u);
   assert.equal(cancelledDeclared, true);
 
@@ -293,13 +310,14 @@ test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds
     status: 200,
     headers: new Headers({ "content-length": "-1" }),
     body: { cancel: async () => {}, getReader: () => { throw new Error("must not read"); } },
+    text: async () => "",
   }), /response too large/u);
 
   // Chunked stream with spoofed small Content-Length cancels immediately once byte cap is crossed
   let pulls = 0;
   let cancelledStream = false;
   const chunk = new Uint8Array(100_000).fill(97);
-  const hugeStream = new ReadableStream({
+  const hugeStream = new ReadableStream<Uint8Array>({
     pull(controller) {
       pulls += 1;
       controller.enqueue(chunk);
@@ -312,7 +330,8 @@ test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds
     ok: true,
     status: 200,
     headers: new Headers({ "content-length": "10" }),
-    body: hugeStream,
+    body: hugeStream as unknown as d.BoundedJsonBody,
+    text: async () => "",
   }), /response too large/u);
   assert.equal(cancelledStream, true);
   assert.ok(pulls <= 4, `expected early abort, got ${pulls} pulls`);
@@ -322,7 +341,7 @@ test("ZB12-013: maxResponseBytes streaming byte-cap and maxEvents/500-row bounds
 
   // maxEvents (20) newest-first selection & 500-item feed cap
   const baseEvent = clone(feed7310.data[0]);
-  const makeFeed = (count) => ({
+  const makeFeed = (count: number) => ({
     ...clone(feed7310),
     data: Array.from({ length: count }, (_, i) => ({
       ...clone(baseEvent),
