@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerQuestionProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -29,11 +47,29 @@ export namespace registerQuestionProvenance {
       nullable: false;
       type: 'string';
     };
-    provenanceId: {
-      displayName: 'ProvenanceId';
+    importMethod: {
+      displayName: 'ImportMethod';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    isValidSource: {
+      displayName: 'IsValidSource';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    provenanceChainDepth: {
+      displayName: 'ProvenanceChainDepth';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     questionSource: {
       displayName: 'QuestionSource';
@@ -41,29 +77,23 @@ export namespace registerQuestionProvenance {
       nullable: false;
       type: 'string';
     };
-    r2PersonalImportBlocked: {
-      displayName: 'R2PersonalImportBlocked';
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    seedDigestSha256: {
-      displayName: 'SeedDigestSha256';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    upstreamLexiconCommit: {
-      displayName: 'UpstreamLexiconCommit';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -71,48 +101,48 @@ export namespace registerQuestionProvenance {
       nullable: false;
       type: 'string';
     };
-    vendorItemReproduced: {
-      displayName: 'VendorItemReproduced';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
+  /**
+   * Registers provenance for a study question source with G16 closed-enum validation.
+   */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly provenanceId: ActionParam.PrimitiveType<'string'>;
+    readonly importMethod?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly isValidSource: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provenanceChainDepth?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly questionSource: ActionParam.PrimitiveType<'string'>;
 
-    readonly r2PersonalImportBlocked: ActionParam.PrimitiveType<'boolean'>;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly seedDigestSha256: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly upstreamLexiconCommit: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vendorItemReproduced: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Registers provenance for a study question source with G16 closed-enum validation.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: registerQuestionProvenance.Params,
       options?: OP,
@@ -126,24 +156,32 @@ export namespace registerQuestionProvenance {
 }
 
 /**
+ * Registers provenance for a study question source with G16 closed-enum validation.
  *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} provenanceId
+ * @param {ActionParam.PrimitiveType<"string">} [importMethod]
+ * @param {ActionParam.PrimitiveType<"boolean">} isValidSource
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [provenanceChainDepth]
  * @param {ActionParam.PrimitiveType<"string">} questionSource
- * @param {ActionParam.PrimitiveType<"boolean">} r2PersonalImportBlocked
- * @param {ActionParam.PrimitiveType<"string">} seedDigestSha256
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} upstreamLexiconCommit
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} vendorItemReproduced
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface registerQuestionProvenance extends ActionDefinition<registerQuestionProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerQuestionProvenance';
-    description: '';
+    description: 'Registers provenance for a study question source with G16 closed-enum validation.';
     displayName: 'Register Question Provenance';
     modifiedEntities: {
       QuestionSourceProvenance: {

@@ -1,1 +1,1 @@
-export { ManabiCertPrepGovernedArtifact } from './interfaces/ManabiCertPrepGovernedArtifact.js';
+export { DomainGovernedArtifact } from './interfaces/DomainGovernedArtifact.js';

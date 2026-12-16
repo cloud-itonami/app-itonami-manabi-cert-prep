@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StudyDomain } from './StudyDomain.js';
-import type { CertPrepSession } from './CertPrepSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,51 +17,45 @@ import type {
 
 export namespace DomainMasteryAttestation {
   export type PropertyKeys =
-    | 'attestationId'
-    | 'certPathway'
-    | 'credentialClaimedAttested'
-    | 'demonstrationArtifactCid'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'demonstrationType'
-    | 'domainId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuedAtUtc'
-    | 'sessionId'
-    | 'subjectDid'
-    | 'validationDigest'
-    | 'witnessCount';
+    | 'isVerified'
+    | 'learnerAgeBucket'
+    | 'ontologyVerificationState'
+    | 'provenanceDigest'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly originSession: $SingleLinkAccessor<CertPrepSession>;
-    readonly targetDomain: $SingleLinkAccessor<StudyDomain>;
+    readonly domain: $SingleLinkAccessor<StudyDomain>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly attestationId: $PropType['string'];
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertPathway'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certPathway: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CredentialClaimedAttested'
+     *   display name: 'CreatedAt'
      */
-    readonly credentialClaimedAttested: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DemonstrationArtifactCid'
-     */
-    readonly demonstrationArtifactCid: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +65,15 @@ export namespace DomainMasteryAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'DomainId'
-     */
-    readonly domainId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -96,33 +89,45 @@ export namespace DomainMasteryAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAtUtc'
+     *   display name: 'IsVerified'
      */
-    readonly issuedAtUtc: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'LearnerAgeBucket'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly learnerAgeBucket: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvenanceDigest'
+     */
+    readonly provenanceDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WitnessCount'
-     */
-    readonly witnessCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +149,16 @@ export interface DomainMasteryAttestation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DomainMasteryAttestation';
-  primaryKeyApiName: 'attestationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DomainMasteryAttestation.ObjectSet;
     props: DomainMasteryAttestation.Props;
     linksType: DomainMasteryAttestation.Links;
     strictProps: DomainMasteryAttestation.StrictProps;
-    requiredProps: 'attestationId';
+    requiredProps: 'entityId';
     apiName: 'DomainMasteryAttestation';
-    description: 'Replayable self-paced competence demonstration aligned with com.etzhayyim.manabi.domainMasteryAttestation (G7+N12/N13 credentialClaimedAttested const false).';
+    description: 'An attestation record documenting demonstrated mastery of a study domain by an adherent.';
     displayName: 'Domain Mastery Attestation';
     icon: {
       type: 'blueprint';
@@ -162,43 +167,36 @@ export interface DomainMasteryAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originSession: $ObjectMetadata.Link<CertPrepSession, false>;
-      targetDomain: $ObjectMetadata.Link<StudyDomain, false>;
+      domain: $ObjectMetadata.Link<StudyDomain, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'AttestationTimestamp'
        */
-      attestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertPathway'
+       *   display name: 'CanonicalTargetId'
        */
-      certPathway: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CredentialClaimedAttested'
+       *   display name: 'CreatedAt'
        */
-      credentialClaimedAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DemonstrationArtifactCid'
-       */
-      demonstrationArtifactCid: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +206,15 @@ export interface DomainMasteryAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainId'
-       */
-      domainId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,37 +230,49 @@ export interface DomainMasteryAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAtUtc'
+       *   display name: 'IsVerified'
        */
-      issuedAtUtc: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'LearnerAgeBucket'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      learnerAgeBucket: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectDid'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvenanceDigest'
+       */
+      provenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WitnessCount'
-       */
-      witnessCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.DomainMasteryAttestation';
     status: 'ACTIVE';
-    titleProperty: 'attestationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +282,7 @@ export const DomainMasteryAttestation = {
   type: 'object',
   apiName: 'DomainMasteryAttestation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DomainMasteryAttestation',

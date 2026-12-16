@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-manabi-cert-prep
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.manabicertprepontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-manabi-cert-prep")
+  (:iri-base "https://itonami.cloud/ns/manabi-cert-prep-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :manabi-cert-prep-ontology/StudyDomain
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/domainCode :manabi-cert-prep-ontology/domainLabel :manabi-cert-prep-ontology/charterGateStatus :manabi-cert-prep-ontology/registrationTimestamp :manabi-cert-prep-ontology/isActive])
+    (:invariant "forall s in CertPrepSession: s.domain.charterGateStatus != 'FAIL' implies s.isActive == true")
+    (:meaning "Enforces that no study domain can have active sessions if its charter gate is in FAIL state."))
+
+  (class :manabi-cert-prep-ontology/CertPrepSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/sessionTimestamp :manabi-cert-prep-ontology/durationMinutes :manabi-cert-prep-ontology/statusLabel])
+    (:invariant "forall p in QuestionSourceProvenance: p.questionSource in {'synthetic-baien-generated', 'user-imported-personal-only'}")
+    (:meaning "Enforces G16 negative-space constraint that question sources must be from the closed enum only."))
+
+  (class :manabi-cert-prep-ontology/DomainMasteryAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/demonstrationType :manabi-cert-prep-ontology/attestationTimestamp :manabi-cert-prep-ontology/isVerified :manabi-cert-prep-ontology/learnerAgeBucket :manabi-cert-prep-ontology/provenanceDigest])
+    (:invariant "forall a in DomainMasteryAttestation: a.isVerified == true implies no-mutation-after-attestationTimestamp")
+    (:meaning "Ensures that once a DomainMasteryAttestation is verified, its properties cannot be modified."))
+
+  (class :manabi-cert-prep-ontology/ManabiCharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/gateCode :manabi-cert-prep-ontology/gateVerdict :manabi-cert-prep-ontology/evaluationTimestamp :manabi-cert-prep-ontology/isBlocking :manabi-cert-prep-ontology/charterReference])
+    (:invariant "forall g in ManabiCharterGate: count(receipts(g)) == 1")
+    (:meaning "Guarantees that every ManabiCharterGate evaluation produces exactly one ManabiGateReceipt."))
+
+  (class :manabi-cert-prep-ontology/QuestionSourceProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/questionSource :manabi-cert-prep-ontology/registrationTimestamp :manabi-cert-prep-ontology/isValidSource :manabi-cert-prep-ontology/importMethod :manabi-cert-prep-ontology/provenanceChainDepth])
+    (:invariant "forall s in CertPrepSession: s.executionMode == 'VALIDATE_ONLY' implies s.validationDigest is not null")
+    (:meaning "Binds the validation digest to the session execution mode to prevent mode escalation."))
+
+  (class :manabi-cert-prep-ontology/ManabiGateReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :manabi-cert-prep-ontology/entityId)
+    (:required [:manabi-cert-prep-ontology/entityId :manabi-cert-prep-ontology/receiptTimestamp :manabi-cert-prep-ontology/gateVerdict :manabi-cert-prep-ontology/isImmutable :manabi-cert-prep-ontology/evidenceDigest :manabi-cert-prep-ontology/executionPlane])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable receipt documenting the outcome of a charter gate evaluation for audit trail purposes."))
+
+  (relation :manabi-cert-prep-ontology/domainHasSession
+    (:from :manabi-cert-prep-ontology/StudyDomain)
+    (:to :manabi-cert-prep-ontology/CertPrepSession)
+    (:foreign-key :manabi-cert-prep-ontology/entityId))
+
+  (relation :manabi-cert-prep-ontology/domainHasAttestation
+    (:from :manabi-cert-prep-ontology/StudyDomain)
+    (:to :manabi-cert-prep-ontology/DomainMasteryAttestation)
+    (:foreign-key :manabi-cert-prep-ontology/entityId))
+
+  (relation :manabi-cert-prep-ontology/sessionTriggeredGate
+    (:from :manabi-cert-prep-ontology/CertPrepSession)
+    (:to :manabi-cert-prep-ontology/ManabiCharterGate)
+    (:foreign-key :manabi-cert-prep-ontology/entityId))
+
+  (relation :manabi-cert-prep-ontology/gateProducedReceipt
+    (:from :manabi-cert-prep-ontology/ManabiCharterGate)
+    (:to :manabi-cert-prep-ontology/ManabiGateReceipt)
+    (:foreign-key :manabi-cert-prep-ontology/entityId))
+
+  (relation :manabi-cert-prep-ontology/sessionReferencedProvenance
+    (:from :manabi-cert-prep-ontology/CertPrepSession)
+    (:to :manabi-cert-prep-ontology/QuestionSourceProvenance)
+    (:foreign-key :manabi-cert-prep-ontology/entityId))
+
+  (cross-relation :manabi-cert-prep-ontology/manabiCertPrepOntologyToRepositoryAnchor
+    (:from :manabi-cert-prep-ontology/StudyDomain)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :manabi-cert-prep-ontology/repositoryAnchorId))
+
+  (cross-relation :manabi-cert-prep-ontology/manabiCertPrepOntologyToCanonicalParent
+    (:from :manabi-cert-prep-ontology/StudyDomain)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :manabi-cert-prep-ontology/canonicalTargetId))
+
+  (action :manabi-cert-prep-ontology/register-study-domain
+    (:target :manabi-cert-prep-ontology/StudyDomain)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new knowledge domain (CISA or CISSP) for adherent study tracking."))
+
+  (action :manabi-cert-prep-ontology/record-cert-prep-session
+    (:target :manabi-cert-prep-ontology/CertPrepSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a study session with validation digest and governance status tracking."))
+
+  (action :manabi-cert-prep-ontology/issue-domain-mastery-attestation
+    (:target :manabi-cert-prep-ontology/DomainMasteryAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a mastery attestation for a domain with provenance chain verification."))
+
+  (action :manabi-cert-prep-ontology/verify-manabi-charter-gate
+    (:target :manabi-cert-prep-ontology/ManabiCharterGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a charter gate against sub-charter constraints and records verdict."))
+
+  (action :manabi-cert-prep-ontology/register-question-provenance
+    (:target :manabi-cert-prep-ontology/QuestionSourceProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers provenance for a study question source with G16 closed-enum validation."))
+
+)

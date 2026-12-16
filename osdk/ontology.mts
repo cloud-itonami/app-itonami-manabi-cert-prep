@@ -1,24 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  CERT_PATHWAYS,
-  DEMONSTRATION_TYPES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  GATE_VERDICTS,
-  GOVERNANCE_STATUSES,
-  LEARNER_AGE_BUCKETS,
-  MANABI_CHARTER_GATES,
-  QUESTION_SOURCES,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -30,463 +23,519 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description:
-    "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description:
-    "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed, zero unreviewed egress).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-// 1 Interface: ManabiCertPrepGovernedArtifact
-export const manabiCertPrepGovernedArtifact = defineInterface({
-  apiName: "ManabiCertPrepGovernedArtifact",
-  displayName: "Manabi Cert Prep Governed Artifact",
-  description:
-    "Common interface for cloud-itonami/app-itonami-manabi-cert-prep objects governed under charter gates MCP1-MCP7, ADR-2605264400, ADR-2605261045, Green-Cross (ADR-2608130100), and Credential Cards (ADR-0093).",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: manabiCertPrepGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-// 1/6: StudyDomain
-export const studyDomain = defineObject({
+export const objStudyDomain = defineObject({
   apiName: "StudyDomain",
   displayName: "Study Domain",
   pluralDisplayName: "Study Domains",
-  description:
-    "Knowledge domain within CISA (D1-D5) or CISSP (D1-D8) Common Body of Knowledge under ADR-2605264400 (G15 no pass-rate predictor, G17 no exam-vendor affiliation).",
-  primaryKeyPropertyApiName: "domainId",
-  titlePropertyApiName: "displayTitle",
+  description: "A registered knowledge domain (e.g., CISA, CISSP) that an adherent may pursue for study.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    domainId: str(),
-    certPathway: str(),
+    entityId: str(),
     domainCode: str(),
-    displayTitle: str(),
-    externalVendorAffiliated: bool(),
-    passRatePredictorEnabled: bool(),
-    conceptCount: int(),
-    localStateSchema: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
+    domainLabel: str(),
+    charterGateStatus: str(),
+    registrationTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-// 2/6: CertPrepSession (com.etzhayyim.manabi.certPrepSession)
-export const certPrepSession = defineObject({
+export const objCertPrepSession = defineObject({
   apiName: "CertPrepSession",
   displayName: "Cert Prep Session",
   pluralDisplayName: "Cert Prep Sessions",
-  description:
-    "Per-session cert_prep attestation aligned with com.etzhayyim.manabi.certPrepSession (G6 learnerAgeBucket, G10 opt-in timer, G15 zero pass-rate fields, G16 closed questionSource enum).",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+  description: "A recorded study session by an adherent within a specific domain, tracking engagement and progress.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
-    domainId: str(),
-    learnerDidOrPseudonym: str(),
-    learnerAgeBucket: str(),
-    certPathway: str(),
-    questionSource: str(),
-    sessionDurationMinutes: int(),
-    timerModeOptedIn: bool(),
-    conceptCountReviewed: int(),
-    hasEncryptedDetailEnvelope: bool(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    sessionStartUtc: ts(),
+    entityId: str(),
+    sessionTimestamp: ts(),
+    durationMinutes: int(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 3/6: DomainMasteryAttestation (com.etzhayyim.manabi.domainMasteryAttestation)
-export const domainMasteryAttestation = defineObject({
+export const objDomainMasteryAttestation = defineObject({
   apiName: "DomainMasteryAttestation",
   displayName: "Domain Mastery Attestation",
   pluralDisplayName: "Domain Mastery Attestations",
-  description:
-    "Replayable self-paced competence demonstration aligned with com.etzhayyim.manabi.domainMasteryAttestation (G7+N12/N13 credentialClaimedAttested const false).",
-  primaryKeyPropertyApiName: "attestationId",
-  titlePropertyApiName: "attestationId",
+  description: "An attestation record documenting demonstrated mastery of a study domain by an adherent.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    attestationId: str(),
-    domainId: str(),
-    sessionId: str(),
-    subjectDid: str(),
-    certPathway: str(),
+    entityId: str(),
     demonstrationType: str(),
-    demonstrationArtifactCid: str(),
-    witnessCount: int(),
-    credentialClaimedAttested: bool(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    issuedAtUtc: ts(),
+    attestationTimestamp: ts(),
+    isVerified: bool(),
+    learnerAgeBucket: str(),
+    provenanceDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 4/6: QuestionSourceProvenance (G16 closed-enum provenance)
-export const questionSourceProvenance = defineObject({
-  apiName: "QuestionSourceProvenance",
-  displayName: "Question Source Provenance",
-  pluralDisplayName: "Question Source Provenances",
-  description:
-    "Deterministic provenance proof for synthetic-baien-generated or user-imported-personal-only items confirming zero official vendor past-question reproduction (G16) and R2 import lock.",
-  primaryKeyPropertyApiName: "provenanceId",
-  titlePropertyApiName: "provenanceId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    provenanceId: str(),
-    sessionId: str(),
-    questionSource: str(),
-    seedDigestSha256: str(),
-    upstreamLexiconCommit: str(),
-    vendorItemReproduced: bool(),
-    r2PersonalImportBlocked: bool(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    verifiedAt: ts(),
-  },
-});
-
-// 5/6: ManabiCharterGate (MCP1-MCP7)
-export const manabiCharterGate = defineObject({
+export const objManabiCharterGate = defineObject({
   apiName: "ManabiCharterGate",
   displayName: "Manabi Charter Gate",
   pluralDisplayName: "Manabi Charter Gates",
-  description:
-    "Programmatic constitutional gate evaluation record (MCP1-MCP7) enforcing zero-.sh/.mjs, Green-Cross W1 boundary, Credential Cards, port 8788 isolation, ADR-2605264400 invariants, Tauri CSP/PINS parity, and deterministic OSDK parity.",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "gateCode",
+  description: "A governance gate derived from the manabi master charter, enforcing negative-space constraints and sub-charter compliance.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
+    entityId: str(),
     gateCode: str(),
-    gateTitle: str(),
-    adrReference: str(),
-    invariantSummary: str(),
-    verdict: str(),
-    failureReason: str(),
-    executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    evaluatedAt: ts(),
+    gateVerdict: str(),
+    evaluationTimestamp: ts(),
+    isBlocking: bool(),
+    charterReference: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 6/6: ManabiGateReceipt
-export const manabiGateReceipt = defineObject({
+export const objQuestionSourceProvenance = defineObject({
+  apiName: "QuestionSourceProvenance",
+  displayName: "Question Source Provenance",
+  pluralDisplayName: "Question Source Provenances",
+  description: "Provenance record for a study question, enforcing closed-enum source validation per G16.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    questionSource: str(),
+    registrationTimestamp: ts(),
+    isValidSource: bool(),
+    importMethod: str(),
+    provenanceChainDepth: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objManabiGateReceipt = defineObject({
   apiName: "ManabiGateReceipt",
   displayName: "Manabi Gate Receipt",
   pluralDisplayName: "Manabi Gate Receipts",
-  description:
-    "Immutable SHA-256 verification receipt linked to a ManabiCharterGate evaluation across 21mbp Node 24 and Awai VM Linux aarch64.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "receiptId",
+  description: "An immutable receipt documenting the outcome of a charter gate evaluation for audit trail purposes.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    gateId: str(),
-    gateCode: str(),
-    verdict: str(),
-    evidenceSummary: str(),
-    evidenceDigestSha256: str(),
+    entityId: str(),
+    receiptTimestamp: ts(),
+    gateVerdict: str(),
+    isImmutable: bool(),
+    evidenceDigest: str(),
     executionPlane: str(),
-    egressPermitted: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    governanceStatus: str(),
-    recordedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// 5 LinkTypes (10 directed links)
-export const linkStudyDomainToSession = defineLink({
-  apiName: "studyDomainToSession",
+export const linkDomainHasSession = defineLink({
+  apiName: "domainHasSession",
   one: {
-    object: studyDomain,
+    object: objStudyDomain,
     metadata: {
       apiName: "sessions",
-      displayName: "Cert Prep Session",
-      pluralDisplayName: "Cert Prep Sessions",
+      displayName: "sessions",
+      pluralDisplayName: "sessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: certPrepSession,
+    object: objCertPrepSession,
     metadata: {
-      apiName: "studyDomain",
-      displayName: "Study Domain",
-      pluralDisplayName: "Study Domains",
+      apiName: "domain",
+      displayName: "domain",
+      pluralDisplayName: "domain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "domainId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkStudyDomainToAttestation = defineLink({
-  apiName: "studyDomainToAttestation",
+export const linkDomainHasAttestation = defineLink({
+  apiName: "domainHasAttestation",
   one: {
-    object: studyDomain,
+    object: objStudyDomain,
     metadata: {
       apiName: "attestations",
-      displayName: "Domain Mastery Attestation",
-      pluralDisplayName: "Domain Mastery Attestations",
+      displayName: "attestations",
+      pluralDisplayName: "attestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: domainMasteryAttestation,
+    object: objDomainMasteryAttestation,
     metadata: {
-      apiName: "targetDomain",
-      displayName: "Target Study Domain",
-      pluralDisplayName: "Target Study Domains",
+      apiName: "domain",
+      displayName: "domain",
+      pluralDisplayName: "domain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "domainId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionToProvenance = defineLink({
-  apiName: "sessionToProvenance",
+export const linkSessionTriggeredGate = defineLink({
+  apiName: "sessionTriggeredGate",
   one: {
-    object: certPrepSession,
+    object: objCertPrepSession,
     metadata: {
-      apiName: "provenances",
-      displayName: "Question Source Provenance",
-      pluralDisplayName: "Question Source Provenances",
+      apiName: "triggeredGates",
+      displayName: "triggeredGates",
+      pluralDisplayName: "triggeredGates",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: questionSourceProvenance,
+    object: objManabiCharterGate,
     metadata: {
-      apiName: "sourceSession",
-      displayName: "Source Cert Prep Session",
-      pluralDisplayName: "Source Cert Prep Sessions",
+      apiName: "session",
+      displayName: "session",
+      pluralDisplayName: "session",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkSessionToAttestation = defineLink({
-  apiName: "sessionToAttestation",
+export const linkGateProducedReceipt = defineLink({
+  apiName: "gateProducedReceipt",
   one: {
-    object: certPrepSession,
+    object: objManabiCharterGate,
     metadata: {
-      apiName: "sessionAttestations",
-      displayName: "Session Mastery Attestation",
-      pluralDisplayName: "Session Mastery Attestations",
+      apiName: "receipts",
+      displayName: "receipts",
+      pluralDisplayName: "receipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: domainMasteryAttestation,
+    object: objManabiGateReceipt,
     metadata: {
-      apiName: "originSession",
-      displayName: "Origin Cert Prep Session",
-      pluralDisplayName: "Origin Cert Prep Sessions",
+      apiName: "gate",
+      displayName: "gate",
+      pluralDisplayName: "gate",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "sessionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkManabiCharterGateToReceipt = defineLink({
-  apiName: "manabiCharterGateToReceipt",
+export const linkSessionReferencedProvenance = defineLink({
+  apiName: "sessionReferencedProvenance",
   one: {
-    object: manabiCharterGate,
+    object: objCertPrepSession,
     metadata: {
-      apiName: "gateReceipts",
-      displayName: "Manabi Gate Receipt",
-      pluralDisplayName: "Manabi Gate Receipts",
+      apiName: "referencedProvenances",
+      displayName: "referencedProvenances",
+      pluralDisplayName: "referencedProvenances",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: manabiGateReceipt,
+    object: objQuestionSourceProvenance,
     metadata: {
-      apiName: "charterGate",
-      displayName: "Manabi Charter Gate",
-      pluralDisplayName: "Manabi Charter Gates",
+      apiName: "session",
+      displayName: "session",
+      pluralDisplayName: "session",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "gateId",
+  manyForeignKeyProperty: "entityId",
 });
 
-// 5 ActionTypes (all enforcing VALIDATE_ONLY -> VALIDATE_AND_EXECUTE with SHA-256 ticket binding)
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "manabiCertPrepOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "manabiCertPrepOntologyGovernedRecords",
+      displayName: "manabiCertPrepOntologyGovernedRecords",
+      pluralDisplayName: "manabiCertPrepOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStudyDomain,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "manabiCertPrepOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "manabiCertPrepOntologyDomainItems",
+      displayName: "manabiCertPrepOntologyDomainItems",
+      pluralDisplayName: "manabiCertPrepOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStudyDomain,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterStudyDomain = defineCreateObjectAction({
-  objectType: studyDomain,
+  objectType: objStudyDomain,
   apiName: "register-study-domain",
   displayName: "Register Study Domain",
+  description: "Registers a new knowledge domain (CISA or CISSP) for adherent study tracking.",
   status: "active",
   parameterConfiguration: {
-    domainId: requiredStr(),
-    certPathway: requiredChoice(CERT_PATHWAYS),
-    domainCode: requiredStr(),
-    displayTitle: requiredStr(),
-    externalVendorAffiliated: requiredBool(),
-    passRatePredictorEnabled: requiredBool(),
-    conceptCount: requiredInt(),
-    localStateSchema: requiredStr(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    createdAt: requiredTs(),
-    updatedAt: requiredTs(),
+    entityId: reqStr(),
+    domainCode: reqStr(),
+    domainLabel: reqStr(),
+    charterGateStatus: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionRecordCertPrepSession = defineCreateObjectAction({
-  objectType: certPrepSession,
+  objectType: objCertPrepSession,
   apiName: "record-cert-prep-session",
   displayName: "Record Cert Prep Session",
+  description: "Records a study session with validation digest and governance status tracking.",
   status: "active",
   parameterConfiguration: {
-    sessionId: requiredStr(),
-    domainId: requiredStr(),
-    learnerDidOrPseudonym: requiredStr(),
-    learnerAgeBucket: requiredChoice(LEARNER_AGE_BUCKETS),
-    certPathway: requiredChoice(CERT_PATHWAYS),
-    questionSource: requiredChoice(QUESTION_SOURCES),
-    sessionDurationMinutes: requiredInt(),
-    timerModeOptedIn: requiredBool(),
-    conceptCountReviewed: requiredInt(),
-    hasEncryptedDetailEnvelope: requiredBool(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    sessionStartUtc: requiredTs(),
+    entityId: reqStr(),
+    sessionTimestamp: reqTs(),
+    durationMinutes: reqInt(),
+    statusLabel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionIssueDomainMasteryAttestation = defineCreateObjectAction({
-  objectType: domainMasteryAttestation,
+  objectType: objDomainMasteryAttestation,
   apiName: "issue-domain-mastery-attestation",
   displayName: "Issue Domain Mastery Attestation",
+  description: "Issues a mastery attestation for a domain with provenance chain verification.",
   status: "active",
   parameterConfiguration: {
-    attestationId: requiredStr(),
-    domainId: requiredStr(),
-    sessionId: requiredStr(),
-    subjectDid: requiredStr(),
-    certPathway: requiredChoice(CERT_PATHWAYS),
-    demonstrationType: requiredChoice(DEMONSTRATION_TYPES),
-    demonstrationArtifactCid: requiredStr(),
-    witnessCount: requiredInt(),
-    credentialClaimedAttested: requiredBool(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    issuedAtUtc: requiredTs(),
-  },
-});
-
-export const actionRegisterQuestionProvenance = defineCreateObjectAction({
-  objectType: questionSourceProvenance,
-  apiName: "register-question-provenance",
-  displayName: "Register Question Provenance",
-  status: "active",
-  parameterConfiguration: {
-    provenanceId: requiredStr(),
-    sessionId: requiredStr(),
-    questionSource: requiredChoice(QUESTION_SOURCES),
-    seedDigestSha256: requiredStr(),
-    upstreamLexiconCommit: requiredStr(),
-    vendorItemReproduced: requiredBool(),
-    r2PersonalImportBlocked: requiredBool(),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    demonstrationType: reqStr(),
+    attestationTimestamp: reqTs(),
+    isVerified: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
 export const actionVerifyManabiCharterGate = defineCreateObjectAction({
-  objectType: manabiCharterGate,
+  objectType: objManabiCharterGate,
   apiName: "verify-manabi-charter-gate",
   displayName: "Verify Manabi Charter Gate",
+  description: "Evaluates a charter gate against sub-charter constraints and records verdict.",
   status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    gateCode: requiredChoice(MANABI_CHARTER_GATES),
-    gateTitle: requiredStr(),
-    adrReference: requiredStr(),
-    invariantSummary: requiredStr(),
-    verdict: requiredChoice(GATE_VERDICTS),
-    failureReason: requiredStr(),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    egressPermitted: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    governanceStatus: requiredChoice(GOVERNANCE_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    gateCode: reqStr(),
+    gateVerdict: reqStr(),
+    evaluationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterQuestionProvenance = defineCreateObjectAction({
+  objectType: objQuestionSourceProvenance,
+  apiName: "register-question-provenance",
+  displayName: "Register Question Provenance",
+  description: "Registers provenance for a study question source with G16 closed-enum validation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    questionSource: reqStr(),
+    registrationTimestamp: reqTs(),
+    isValidSource: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

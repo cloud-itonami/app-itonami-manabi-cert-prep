@@ -2,8 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StudyDomain } from './StudyDomain.js';
+import type { ManabiCharterGate } from './ManabiCharterGate.js';
 import type { QuestionSourceProvenance } from './QuestionSourceProvenance.js';
-import type { DomainMasteryAttestation } from './DomainMasteryAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,53 +19,57 @@ import type {
 
 export namespace CertPrepSession {
   export type PropertyKeys =
-    | 'certPathway'
-    | 'conceptCountReviewed'
-    | 'domainId'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'durationMinutes'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasEncryptedDetailEnvelope'
-    | 'learnerAgeBucket'
-    | 'learnerDidOrPseudonym'
-    | 'questionSource'
-    | 'sessionDurationMinutes'
-    | 'sessionId'
-    | 'sessionStartUtc'
-    | 'timerModeOptedIn'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionTimestamp'
+    | 'statusLabel'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly provenances: QuestionSourceProvenance.ObjectSet;
-    readonly sessionAttestations: DomainMasteryAttestation.ObjectSet;
-    readonly studyDomain: $SingleLinkAccessor<StudyDomain>;
+    readonly domain: $SingleLinkAccessor<StudyDomain>;
+    readonly referencedProvenances: QuestionSourceProvenance.ObjectSet;
+    readonly triggeredGates: ManabiCharterGate.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertPathway'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certPathway: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConceptCountReviewed'
+     *   display name: 'CreatedAt'
      */
-    readonly conceptCountReviewed: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainId'
+     *   display name: 'DurationMinutes'
      */
-    readonly domainId: $PropType['string'] | undefined;
+    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,51 +85,33 @@ export namespace CertPrepSession {
     /**
      *   property status: active
      *
-     *   display name: 'HasEncryptedDetailEnvelope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hasEncryptedDetailEnvelope: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LearnerAgeBucket'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly learnerAgeBucket: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LearnerDidOrPseudonym'
+     *   display name: 'SessionTimestamp'
      */
-    readonly learnerDidOrPseudonym: $PropType['string'] | undefined;
+    readonly sessionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuestionSource'
+     *   display name: 'StatusLabel'
      */
-    readonly questionSource: $PropType['string'] | undefined;
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionDurationMinutes'
+     *   display name: 'UpdatedAt'
      */
-    readonly sessionDurationMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionStartUtc'
-     */
-    readonly sessionStartUtc: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TimerModeOptedIn'
-     */
-    readonly timerModeOptedIn: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -153,16 +139,16 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CertPrepSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CertPrepSession.ObjectSet;
     props: CertPrepSession.Props;
     linksType: CertPrepSession.Links;
     strictProps: CertPrepSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'CertPrepSession';
-    description: 'Per-session cert_prep attestation aligned with com.etzhayyim.manabi.certPrepSession (G6 learnerAgeBucket, G10 opt-in timer, G15 zero pass-rate fields, G16 closed questionSource enum).';
+    description: 'A recorded study session by an adherent within a specific domain, tracking engagement and progress.';
     displayName: 'Cert Prep Session';
     icon: {
       type: 'blueprint';
@@ -171,44 +157,50 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      provenances: $ObjectMetadata.Link<QuestionSourceProvenance, true>;
-      sessionAttestations: $ObjectMetadata.Link<DomainMasteryAttestation, true>;
-      studyDomain: $ObjectMetadata.Link<StudyDomain, false>;
+      domain: $ObjectMetadata.Link<StudyDomain, false>;
+      referencedProvenances: $ObjectMetadata.Link<QuestionSourceProvenance, true>;
+      triggeredGates: $ObjectMetadata.Link<ManabiCharterGate, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertPathway'
+       *   display name: 'CanonicalTargetId'
        */
-      certPathway: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConceptCountReviewed'
+       *   display name: 'CreatedAt'
        */
-      conceptCountReviewed: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainId'
+       *   display name: 'DurationMinutes'
        */
-      domainId: $PropertyDef<'string', 'nullable', 'single'>;
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,51 +216,33 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasEncryptedDetailEnvelope'
+       *   display name: 'OntologyVerificationState'
        */
-      hasEncryptedDetailEnvelope: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LearnerAgeBucket'
+       *   display name: 'RepositoryAnchorId'
        */
-      learnerAgeBucket: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LearnerDidOrPseudonym'
+       *   display name: 'SessionTimestamp'
        */
-      learnerDidOrPseudonym: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuestionSource'
+       *   display name: 'StatusLabel'
        */
-      questionSource: $PropertyDef<'string', 'nullable', 'single'>;
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionDurationMinutes'
+       *   display name: 'UpdatedAt'
        */
-      sessionDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionStartUtc'
-       */
-      sessionStartUtc: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TimerModeOptedIn'
-       */
-      timerModeOptedIn: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,7 +252,7 @@ export interface CertPrepSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.CertPrepSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -288,7 +262,7 @@ export const CertPrepSession = {
   type: 'object',
   apiName: 'CertPrepSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CertPrepSession',

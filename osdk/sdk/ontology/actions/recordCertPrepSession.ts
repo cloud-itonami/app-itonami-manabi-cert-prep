@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordCertPrepSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    certPathway: {
-      displayName: 'CertPathway';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    conceptCountReviewed: {
-      displayName: 'ConceptCountReviewed';
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    domainId: {
-      displayName: 'DomainId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,53 +53,35 @@ export namespace recordCertPrepSession {
       nullable: false;
       type: 'string';
     };
-    hasEncryptedDetailEnvelope: {
-      displayName: 'HasEncryptedDetailEnvelope';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    learnerAgeBucket: {
-      displayName: 'LearnerAgeBucket';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    learnerDidOrPseudonym: {
-      displayName: 'LearnerDidOrPseudonym';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    questionSource: {
-      displayName: 'QuestionSource';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionDurationMinutes: {
-      displayName: 'SessionDurationMinutes';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sessionStartUtc: {
-      displayName: 'SessionStartUtc';
+    sessionTimestamp: {
+      displayName: 'SessionTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    timerModeOptedIn: {
-      displayName: 'TimerModeOptedIn';
+    statusLabel: {
+      displayName: 'StatusLabel';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -103,40 +91,42 @@ export namespace recordCertPrepSession {
     };
   };
 
+  /**
+   * Records a study session with validation digest and governance status tracking.
+   */
   export interface Params {
-    readonly certPathway: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly conceptCountReviewed: ActionParam.PrimitiveType<'integer'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly domainId: ActionParam.PrimitiveType<'string'>;
+    readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasEncryptedDetailEnvelope: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly learnerAgeBucket: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly learnerDidOrPseudonym: ActionParam.PrimitiveType<'string'>;
+    readonly sessionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly questionSource: ActionParam.PrimitiveType<'string'>;
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionDurationMinutes: ActionParam.PrimitiveType<'integer'>;
-
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sessionStartUtc: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly timerModeOptedIn: ActionParam.PrimitiveType<'boolean'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Records a study session with validation digest and governance status tracking.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCertPrepSession.Params,
       options?: OP,
@@ -150,27 +140,30 @@ export namespace recordCertPrepSession {
 }
 
 /**
+ * Records a study session with validation digest and governance status tracking.
  *
- * @param {ActionParam.PrimitiveType<"string">} certPathway
- * @param {ActionParam.PrimitiveType<"integer">} conceptCountReviewed
- * @param {ActionParam.PrimitiveType<"string">} domainId
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasEncryptedDetailEnvelope
- * @param {ActionParam.PrimitiveType<"string">} learnerAgeBucket
- * @param {ActionParam.PrimitiveType<"string">} learnerDidOrPseudonym
- * @param {ActionParam.PrimitiveType<"string">} questionSource
- * @param {ActionParam.PrimitiveType<"integer">} sessionDurationMinutes
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"timestamp">} sessionStartUtc
- * @param {ActionParam.PrimitiveType<"boolean">} timerModeOptedIn
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} sessionTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordCertPrepSession extends ActionDefinition<recordCertPrepSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCertPrepSession';
-    description: '';
+    description: 'Records a study session with validation digest and governance status tracking.';
     displayName: 'Record Cert Prep Session';
     modifiedEntities: {
       CertPrepSession: {
