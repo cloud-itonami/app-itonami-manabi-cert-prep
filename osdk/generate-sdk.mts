@@ -101,7 +101,7 @@ async function listFiles(directory: string) {
 
 function digestFiles(files: Array<{ path: string; bytes: Buffer }>): string {
   const hash = createHash("sha256");
-  for (const { path, bytes } of [...files].sort((a, b) => a.path.localeCompare(b.path))) {
+  for (const { path, bytes } of [...files].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))) {
     hash.update(`sdk/${path}\0${bytes.length}\0`).update(bytes);
   }
   return hash.digest("hex");
@@ -130,6 +130,16 @@ try {
 
   const ontologySha256 = createHash("sha256").update(first.rawOntologyJson, "utf8").digest("hex");
   const ontologyMetadataSha256 = createHash("sha256").update(first.metadataJson, "utf8").digest("hex");
+  const allEntries: Array<{ path: string; bytes: Buffer }> = [
+    { path: "ontology.json", bytes: Buffer.from(first.rawOntologyJson, "utf8") },
+    { path: "ontology-metadata.json", bytes: Buffer.from(first.metadataJson, "utf8") },
+    ...firstFiles.map(({ path, bytes }) => ({ path: `sdk/${path}`, bytes })),
+  ].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  const allHash = createHash("sha256");
+  for (const { path, bytes } of allEntries) {
+    allHash.update(`${path}\0${bytes.length}\0`).update(bytes);
+  }
+  const sdkSha256 = allHash.digest("hex");
   const sdkManifestJson = `${JSON.stringify(
     {
       ontologyRid: ONTOLOGY_RID,
@@ -137,6 +147,7 @@ try {
       ontologySha256,
       ontologyMetadataSha256,
       sdkTreeSha256: firstTreeSha,
+      sdkSha256,
       fileCount: firstFiles.length,
       files: firstFiles.map(({ path, bytes }) => ({
         path: `sdk/${path}`,
