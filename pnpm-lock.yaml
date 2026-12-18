@@ -24,21 +24,21 @@ importers:
   osdk:
     dependencies:
       '@osdk/api':
-        specifier: 2.95.0
-        version: 2.95.0
+        specifier: 2.96.0
+        version: 2.96.0
       '@osdk/client':
-        specifier: 2.95.0
-        version: 2.95.0
+        specifier: 2.96.0
+        version: 2.96.0
     devDependencies:
       '@osdk/generator':
-        specifier: 2.95.0
-        version: 2.95.0
+        specifier: 2.96.0
+        version: 2.96.0
       '@osdk/generator-converters.ontologyir':
-        specifier: 2.95.0
-        version: 2.95.0
+        specifier: 2.96.0
+        version: 2.96.0
       '@osdk/maker':
-        specifier: 0.94.0
-        version: 0.94.0(@types/node@24.13.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+        specifier: 0.95.0
+        version: 0.95.0(@types/node@24.13.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
       '@types/node':
         specifier: 24.13.2
         version: 24.13.2
@@ -87,16 +87,16 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@osdk/api@2.95.0':
-    resolution: {integrity: sha512-YRT9vMhrvFggbyKl4529/w+5q6mDwr98Hsk2Wx1B/8mduCxX6n9IzggTr3vzdNqcWd1HkqYV6mQJ/ExhI4n+zw==}
+  '@osdk/api@2.96.0':
+    resolution: {integrity: sha512-UNaCAwuitfdlYQYkd49D0TYgM/azxMEmKilDCLqKmO08ygVsV/8k+htrbBHZ9yn6xoHsUdfJeYR0VXVA5LR6Ug==}
 
-  '@osdk/client.unstable@2.95.0':
-    resolution: {integrity: sha512-JXRWJeL+FisYdTSbjGARoqeUjmy4L3Tz9ZWMj2F9lwy2Oj0X83L7XcG1X9NNy8S3t2Rh0Ih/zaUeAlAnWJpi2w==}
+  '@osdk/client.unstable@2.96.0':
+    resolution: {integrity: sha512-ogW83CMpN8g0pDizWx5tQ6NtOf1xZTasAePNjRnWNTYaMPDkMTpYjbk5R1vNSNjfYZsdMzYHp3ImM+OTaWOKlw==}
 
-  '@osdk/client@2.95.0':
-    resolution: {integrity: sha512-P95ke9VKJ9vsSEZpg+LOqjVkEbAWvS8LZAaJMIB1sI1suYuTzd3b9yEE98CFEDqKX89WEQyP9fnf5YVsFFzmzA==}
+  '@osdk/client@2.96.0':
+    resolution: {integrity: sha512-Nc1si/qbVgIFypSTZe9PFsdWIWfoyEnTgvXFsKnQ40OLjH+IvgZdnH+kEyx0JgSSTusF8CVXts/dnpY7CoxO5Q==}
     peerDependencies:
-      '@osdk/shared.test': ^2.65.0
+      '@osdk/shared.test': ^2.66.0
     peerDependenciesMeta:
       '@osdk/shared.test':
         optional: true
@@ -134,17 +134,17 @@ packages:
   '@osdk/foundry.ontologies@2.87.0':
     resolution: {integrity: sha512-u/q3XRyW4WLrA8takYiJte0nbd4ZbmKTQlLt445v8MaLMnmzLloYZYHYR0pJhoUyz0tJGsH2nyjnSYnxcVFS+w==}
 
-  '@osdk/generator-converters.ontologyir@2.95.0':
-    resolution: {integrity: sha512-Lh+u1yhvrqWr01B2eGxS1YrQ7shkesZ+kq+1OnaRYb6twaHcXrTktjcYOtBdbnyDFnX7FOZO1SJBu6KR7EHSCg==}
+  '@osdk/generator-converters.ontologyir@2.96.0':
+    resolution: {integrity: sha512-eMEVDjZW6lALJu9jVJ2cJtRexFn7joa9NusPmrNyQK5Juc+bfweKOtPgKIw2kfKBPBwm7WR9iFMZfoQzcgP2xQ==}
 
-  '@osdk/generator-converters@2.95.0':
-    resolution: {integrity: sha512-RuLEwrdOOMJSsjM7l5vVqXDAtk2t83XdLQQMAddo0TAku7nmpSfOY5TuNF6Rlgi9U1iei+c8YNVW0PZHZhwRVg==}
+  '@osdk/generator-converters@2.96.0':
+    resolution: {integrity: sha512-/59eJ9PNOafaftBiEEb+O4mEnm+nDMAozU4qtVGJzviPvdjOmaSSsDGk8Af6y42e3GtQv5gSAqxrt5lYCCXQHA==}
 
-  '@osdk/generator@2.95.0':
-    resolution: {integrity: sha512-uB0/2Ub6ZcGk8Q8m7s/W3SpDckhL7iDtXNPMHL8NcBG9xFPxzSyqr9+k+6ju9Bteqgxt1Gr48mnHUwT5Yv8EQw==}
+  '@osdk/generator@2.96.0':
+    resolution: {integrity: sha512-zREDvuR8QpnmXGth9yWN74ecLTIXDE8N3XZisuQWNFmenrdYTdf8IeGnf06V1gySdhybcv7I7z9bCy+Wa+U37w==}
 
-  '@osdk/maker@0.94.0':
-    resolution: {integrity: sha512-Cb4EiTTCH1aFwIbGRX2q1umNbrMHsmCVgs8TKC5e9b67iwN3edKSungR0Y7gyrhF24UsRW/Y6gyh05yk5YA/ng==}
+  '@osdk/maker@0.95.0':
+    resolution: {integrity: sha512-OdqGIU6A/R7g6LoymCRmyVMjSa+Ck9eevLlAmRRdyEfM/6ZO5CDZ/TMQQRzzTuAP6bChgJlrw1YCMTEo4ztOeQ==}
     hasBin: true
 
   '@osdk/shared.client.impl@1.15.0':
@@ -952,27 +952,27 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@osdk/api@2.95.0':
+  '@osdk/api@2.96.0':
     dependencies:
       '@types/geojson': 7946.0.16
       fetch-retry: 6.0.0
       tiny-invariant: 1.3.3
       type-fest: 4.41.0
 
-  '@osdk/client.unstable@2.95.0':
+  '@osdk/client.unstable@2.96.0':
     dependencies:
       conjure-lite: 0.4.4
 
-  '@osdk/client@2.95.0':
+  '@osdk/client@2.96.0':
     dependencies:
-      '@osdk/api': 2.95.0
-      '@osdk/client.unstable': 2.95.0
+      '@osdk/api': 2.96.0
+      '@osdk/client.unstable': 2.96.0
       '@osdk/foundry.agents': 2.87.0
       '@osdk/foundry.core': 2.87.0
       '@osdk/foundry.functions': 2.87.0
       '@osdk/foundry.mediasets': 2.87.0
       '@osdk/foundry.ontologies': 2.87.0
-      '@osdk/generator-converters': 2.95.0
+      '@osdk/generator-converters': 2.96.0
       '@osdk/shared.client': 1.0.1
       '@osdk/shared.client.impl': 1.15.0
       '@osdk/shared.client2': 1.0.0
@@ -1067,35 +1067,35 @@ snapshots:
       '@osdk/shared.client2': 1.0.0
       '@osdk/shared.net.platformapi': 1.9.0
 
-  '@osdk/generator-converters.ontologyir@2.95.0':
+  '@osdk/generator-converters.ontologyir@2.96.0':
     dependencies:
-      '@osdk/client.unstable': 2.95.0
+      '@osdk/client.unstable': 2.96.0
       '@osdk/foundry.ontologies': 2.87.0
       consola: 3.4.2
       tiny-invariant: 1.3.3
 
-  '@osdk/generator-converters@2.95.0':
+  '@osdk/generator-converters@2.96.0':
     dependencies:
-      '@osdk/api': 2.95.0
+      '@osdk/api': 2.96.0
       '@osdk/foundry.ontologies': 2.87.0
 
-  '@osdk/generator@2.95.0':
+  '@osdk/generator@2.96.0':
     dependencies:
-      '@osdk/api': 2.95.0
+      '@osdk/api': 2.96.0
       '@osdk/foundry.agents': 2.87.0
       '@osdk/foundry.ontologies': 2.87.0
-      '@osdk/generator-converters': 2.95.0
+      '@osdk/generator-converters': 2.96.0
       consola: 3.4.2
       fast-deep-equal: 3.1.3
       fetch-retry: 6.0.0
       prettier: 3.10.2
       tiny-invariant: 1.3.3
 
-  '@osdk/maker@0.94.0(@types/node@24.13.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
+  '@osdk/maker@0.95.0(@types/node@24.13.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
     dependencies:
       '@blueprintjs/icons': 6.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@osdk/api': 2.95.0
-      '@osdk/generator-converters.ontologyir': 2.95.0
+      '@osdk/api': 2.96.0
+      '@osdk/generator-converters.ontologyir': 2.96.0
       '@osdk/typescript-sdk-docs': 0.2.0
       consola: 3.4.2
       jiti: 2.7.0
@@ -1339,12 +1339,12 @@ snapshots:
   camel-case@4.1.2:
     dependencies:
       pascal-case: 3.1.2
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   capital-case@1.0.4:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
       upper-case-first: 2.0.2
 
   chai@6.3.0: {}
@@ -1362,7 +1362,7 @@ snapshots:
       path-case: 3.0.4
       sentence-case: 3.0.4
       snake-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   classnames@2.5.1: {}
 
@@ -1387,7 +1387,7 @@ snapshots:
   constant-case@3.0.4:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
       upper-case: 2.0.2
 
   convert-source-map@2.0.0: {}
@@ -1401,7 +1401,7 @@ snapshots:
   dot-case@3.0.4:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   emoji-regex@8.0.0: {}
 
@@ -1433,7 +1433,7 @@ snapshots:
   header-case@2.0.4:
     dependencies:
       capital-case: 1.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   is-fullwidth-code-point@3.0.0: {}
 
@@ -1494,7 +1494,7 @@ snapshots:
 
   lower-case@2.0.2:
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   magic-string@0.30.21:
     dependencies:
@@ -1512,7 +1512,7 @@ snapshots:
   no-case@3.0.4:
     dependencies:
       lower-case: 2.0.2
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   obug@2.2.1: {}
 
@@ -1523,17 +1523,17 @@ snapshots:
   param-case@3.0.4:
     dependencies:
       dot-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   pascal-case@3.1.2:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   path-case@3.0.4:
     dependencies:
       dot-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   pathe@2.0.3: {}
 
@@ -1591,7 +1591,7 @@ snapshots:
   sentence-case@3.0.4:
     dependencies:
       no-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
       upper-case-first: 2.0.2
 
   siginfo@2.0.0: {}
@@ -1599,7 +1599,7 @@ snapshots:
   snake-case@3.0.4:
     dependencies:
       dot-case: 3.0.4
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   source-map-js@1.3.0: {}
 
@@ -1660,11 +1660,11 @@ snapshots:
 
   upper-case-first@2.0.2:
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   upper-case@2.0.2:
     dependencies:
-      tslib: 2.6.3
+      tslib: 2.9.1
 
   v8-compile-cache-lib@3.0.1: {}
 
