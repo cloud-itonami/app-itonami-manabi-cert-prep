@@ -3,7 +3,7 @@
   "ontologyApiName": "cloudItonamiAppItonamiManabiCertPrep",
   "ontologySha256": "209a4530a55dc6132cd73257f065a12f3c3b0a1eda51f4bfcee4f0fdc49a19a1",
   "ontologyMetadataSha256": "ac4647a5843d3c33a34a408d312174a16b3e0f8eea95222b1c136d646c46df15",
-  "sdkTreeSha256": "dea9058b233379e2d1ba46b0c865f93f569cf3fe4f132eeaa55129ef32992a53",
+  "sdkTreeSha256": "b946e91d45bedabce1fd7e3a77111375bb0b09264584a6b3579c6493cab082b8",
   "fileCount": 21,
   "files": [
     {
@@ -90,5 +90,6 @@
       "path": "sdk/ontology/queries.ts",
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     }
-  ]
+  ],
+  "sdkSha256": "b02a1a68ddc33cd7ee1238aff6ed65ac99af683422775c01669213032fb845e1"
 }
