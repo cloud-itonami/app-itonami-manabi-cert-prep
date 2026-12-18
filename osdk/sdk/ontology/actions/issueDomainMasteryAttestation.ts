@@ -11,38 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueDomainMasteryAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    certPathway: {
-      displayName: 'CertPathway';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    credentialClaimedAttested: {
-      displayName: 'CredentialClaimedAttested';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    demonstrationArtifactCid: {
-      displayName: 'DemonstrationArtifactCid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     demonstrationType: {
       displayName: 'DemonstrationType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    domainId: {
-      displayName: 'DomainId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -52,6 +40,12 @@ export namespace issueDomainMasteryAttestation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -65,23 +59,41 @@ export namespace issueDomainMasteryAttestation {
       nullable: false;
       type: 'string';
     };
-    issuedAtUtc: {
-      displayName: 'IssuedAtUtc';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    learnerAgeBucket: {
+      displayName: 'LearnerAgeBucket';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceDigest: {
+      displayName: 'ProvenanceDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
-    };
-    sessionId: {
-      displayName: 'SessionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    subjectDid: {
-      displayName: 'SubjectDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -89,46 +101,48 @@ export namespace issueDomainMasteryAttestation {
       nullable: false;
       type: 'string';
     };
-    witnessCount: {
-      displayName: 'WitnessCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
+  /**
+   * Issues a mastery attestation for a domain with provenance chain verification.
+   */
   export interface Params {
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly certPathway: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly credentialClaimedAttested: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly demonstrationArtifactCid: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly demonstrationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly domainId: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAtUtc: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly sessionId: ActionParam.PrimitiveType<'string'>;
+    readonly learnerAgeBucket?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subjectDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly provenanceDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly witnessCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
+    /**
+     * Issues a mastery attestation for a domain with provenance chain verification.
+     */
     applyAction<OP extends ApplyActionOptions>(
       args: issueDomainMasteryAttestation.Params,
       options?: OP,
@@ -142,26 +156,32 @@ export namespace issueDomainMasteryAttestation {
 }
 
 /**
+ * Issues a mastery attestation for a domain with provenance chain verification.
  *
- * @param {ActionParam.PrimitiveType<"string">} attestationId
- * @param {ActionParam.PrimitiveType<"string">} certPathway
- * @param {ActionParam.PrimitiveType<"boolean">} credentialClaimedAttested
- * @param {ActionParam.PrimitiveType<"string">} demonstrationArtifactCid
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} demonstrationType
- * @param {ActionParam.PrimitiveType<"string">} domainId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAtUtc
- * @param {ActionParam.PrimitiveType<"string">} sessionId
- * @param {ActionParam.PrimitiveType<"string">} subjectDid
+ * @param {ActionParam.PrimitiveType<"boolean">} isVerified
+ * @param {ActionParam.PrimitiveType<"string">} [learnerAgeBucket]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [provenanceDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} witnessCount
  */
 export interface issueDomainMasteryAttestation extends ActionDefinition<issueDomainMasteryAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueDomainMasteryAttestation';
-    description: '';
+    description: 'Issues a mastery attestation for a domain with provenance chain verification.';
     displayName: 'Issue Domain Mastery Attestation';
     modifiedEntities: {
       DomainMasteryAttestation: {

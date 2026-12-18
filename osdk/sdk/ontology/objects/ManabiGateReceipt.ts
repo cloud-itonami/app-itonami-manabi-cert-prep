@@ -17,24 +17,39 @@ import type {
 
 export namespace ManabiGateReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceDigestSha256'
-    | 'evidenceSummary'
+    | 'entityId'
+    | 'evidenceDigest'
     | 'executionMode'
     | 'executionPlane'
-    | 'gateCode'
-    | 'gateId'
+    | 'gateVerdict'
     | 'governanceStatus'
-    | 'receiptId'
-    | 'recordedAt'
-    | 'validationDigest'
-    | 'verdict';
+    | 'isImmutable'
+    | 'ontologyVerificationState'
+    | 'receiptTimestamp'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly charterGate: $SingleLinkAccessor<ManabiCharterGate>;
+    readonly gate: $SingleLinkAccessor<ManabiCharterGate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +59,15 @@ export namespace ManabiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceDigestSha256'
+     *   display name: 'EntityId'
      */
-    readonly evidenceDigestSha256: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceSummary'
+     *   display name: 'EvidenceDigest'
      */
-    readonly evidenceSummary: $PropType['string'] | undefined;
+    readonly evidenceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +83,9 @@ export namespace ManabiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'GateCode'
+     *   display name: 'GateVerdict'
      */
-    readonly gateCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,27 +95,39 @@ export namespace ManabiGateReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptId'
+     *   display name: 'IsImmutable'
      */
-    readonly receiptId: $PropType['string'];
+    readonly isImmutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptTimestamp'
+     */
+    readonly receiptTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verdict'
-     */
-    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +149,16 @@ export interface ManabiGateReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ManabiGateReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ManabiGateReceipt.ObjectSet;
     props: ManabiGateReceipt.Props;
     linksType: ManabiGateReceipt.Links;
     strictProps: ManabiGateReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'ManabiGateReceipt';
-    description: 'Immutable SHA-256 verification receipt linked to a ManabiCharterGate evaluation across 21mbp Node 24 and Awai VM Linux aarch64.';
+    description: 'An immutable receipt documenting the outcome of a charter gate evaluation for audit trail purposes.';
     displayName: 'Manabi Gate Receipt';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface ManabiGateReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGate: $ObjectMetadata.Link<ManabiCharterGate, false>;
+      gate: $ObjectMetadata.Link<ManabiCharterGate, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +200,15 @@ export interface ManabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceDigestSha256'
+       *   display name: 'EntityId'
        */
-      evidenceDigestSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceSummary'
+       *   display name: 'EvidenceDigest'
        */
-      evidenceSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      evidenceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +224,9 @@ export interface ManabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateCode'
+       *   display name: 'GateVerdict'
        */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,31 +236,43 @@ export interface ManabiGateReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptId'
+       *   display name: 'IsImmutable'
        */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptTimestamp'
+       */
+      receiptTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verdict'
-       */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ManabiGateReceipt';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const ManabiGateReceipt = {
   type: 'object',
   apiName: 'ManabiGateReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ManabiGateReceipt',

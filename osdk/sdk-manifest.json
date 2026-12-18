@@ -1,19 +1,19 @@
 {
-  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-manabi-cert-prep-v1",
-  "ontologyApiName": "cloudItonamiManabiCertPrep",
-  "ontologySha256": "efb7d003e5b53e20918819865350bab430eaf626b9f38a488f97f8c103157c7a",
-  "ontologyMetadataSha256": "0aca5363758a06bcbc99188851be390a5825813d9f1a3b52dc0ca486e8ccf309",
-  "sdkTreeSha256": "0019a4f7084748f2884bf26e74522bbd62a28f1209837b9c01fb0e61580901cb",
-  "sdkSha256": "279fcc2c7301ca9755b872e9af5c2d9561203a6d02d68c91d051e6e6a1a31db9",
-  "fileCount": 19,
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-manabi-cert-prep-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiManabiCertPrep",
+  "ontologySha256": "209a4530a55dc6132cd73257f065a12f3c3b0a1eda51f4bfcee4f0fdc49a19a1",
+  "ontologyMetadataSha256": "ac4647a5843d3c33a34a408d312174a16b3e0f8eea95222b1c136d646c46df15",
+  "sdkTreeSha256": "b946e91d45bedabce1fd7e3a77111375bb0b09264584a6b3579c6493cab082b8",
+  "sdkSha256": "b02a1a68ddc33cd7ee1238aff6ed65ac99af683422775c01669213032fb845e1",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "e4d5420100ee7674d3db19fa2868a19d697db5a718b1d6c41604fe27be9b122d"
+      "sha256": "1b11c6a647f5e87a025de48f79dd648496b8576d3181ec420a28bb807bbb2567"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "6a221fc9bd055dbd4cafcc4875ae72737ffc7a5bc067c662cfb731b2180cd686"
+      "sha256": "ae653331a56f63e1236e735ed218fdc3ad52cbaf2ed4cdfa99a50b6e1b7dd012"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -21,23 +21,23 @@
     },
     {
       "path": "sdk/ontology/actions/issueDomainMasteryAttestation.ts",
-      "sha256": "7614a73a632d798f5a9cfa15f27e533a4b6b9b340ac2737be09b7a32022ae999"
+      "sha256": "914c3e206a9b30fbd611c2b86b23f8c94b430d7e295b5534e43921baeb043efa"
     },
     {
       "path": "sdk/ontology/actions/recordCertPrepSession.ts",
-      "sha256": "3396bf601e9ba2969340765e1b35f20488284ac794d2580319334c656443ce19"
+      "sha256": "dc6b51a922644cceae6c1c683f48efcfd7de92dfa40a247e5bf865a1e2013bee"
     },
     {
       "path": "sdk/ontology/actions/registerQuestionProvenance.ts",
-      "sha256": "8d872229b4478db614ffd698bd13564be12272aae0157c15bf9cef9c6cea6e8f"
+      "sha256": "4b455643dde887adff1c7a20ecc248d0686695170c7108396805db352a9bbf9e"
     },
     {
       "path": "sdk/ontology/actions/registerStudyDomain.ts",
-      "sha256": "2c7910c17255ae0313123b204a9abd5a8a46c8ba0ae1863e0994e2ea80e9a949"
+      "sha256": "aa331658a47c2dccdd9b33c5798df03a7bb011afa20fad38155bbe7352296c41"
     },
     {
       "path": "sdk/ontology/actions/verifyManabiCharterGate.ts",
-      "sha256": "90bd5f37ebe1ffb01671f8964d032edab1ecb1cfd550d5c3b51697087c3b9fd0"
+      "sha256": "08f9227a2f4f9032bbb1e7a0a2644bc8f5e29129691ec96845e2a33d3e14ba13"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -45,39 +45,47 @@
     },
     {
       "path": "sdk/ontology/interfaces.ts",
-      "sha256": "6bac84bdf4e70897219855ceaa686c6941f162ea36cfb2949310372656d71572"
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
     },
     {
-      "path": "sdk/ontology/interfaces/ManabiCertPrepGovernedArtifact.ts",
-      "sha256": "3e3d1a023551803fed579340d1063ca31835351af549b74f53bdd16eac332840"
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "370f0bd1c5c6a8b27217da1eb0955652490d0fd20edaaf87e12af232505e0501"
+      "sha256": "e41d4a15b6c8c7b26574bf457e1b95025aee595118b4f56e50372b58955bb6b6"
     },
     {
       "path": "sdk/ontology/objects/CertPrepSession.ts",
-      "sha256": "beca19470fbf33dbc18d747783fe84dbd499283ea4ed3804539a9c1ea30e5f89"
+      "sha256": "fee2e0d90736b9df6e584ed12c712e144e0be3b5bd84d07fc8beb8ebfb471379"
     },
     {
       "path": "sdk/ontology/objects/DomainMasteryAttestation.ts",
-      "sha256": "a3901dbc95a5004da53f5d3cb008c6127efde0065086d04e2b0e88e7dde4afbc"
+      "sha256": "5a7b67da7025e37a36f3cba8333071017fe3187e952f38d77506b27bace5fc2f"
     },
     {
       "path": "sdk/ontology/objects/ManabiCharterGate.ts",
-      "sha256": "3749b45d02f9912d4e67a71fb6dbc2a05fa827d844b090686e46dc9ec8328871"
+      "sha256": "e8853a47215c178b99ce2223fbc590c7c45c617936ce6ebfa6b460567c7f3d1e"
     },
     {
       "path": "sdk/ontology/objects/ManabiGateReceipt.ts",
-      "sha256": "5fc103f61c0763651b842c488f1d5f561341d9fad819a23fb9556f36ff253dec"
+      "sha256": "81e3dad74972bc29bdf720a7476f1ee69a4c8fa5730d166d982b1d9c3ccc3c0f"
     },
     {
       "path": "sdk/ontology/objects/QuestionSourceProvenance.ts",
-      "sha256": "6f39413a40059f234ca6d0076f293285e121eaba0055002da9897335c0849d73"
+      "sha256": "faa1bf304e04f484ed07fe46d09bf6d39d4a6e40ffc3e80a1c54cd653263b17b"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "02c977a01122f7b0e3c3021a4ab6c525572c477285328da12718ee208b2e1887"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "9105f708184e4a5d45fc30722f112d56f2e24bdecdef50ca09610868c53e1f94"
     },
     {
       "path": "sdk/ontology/objects/StudyDomain.ts",
-      "sha256": "a3583a4614d8195050b997fd6fe27d38490dc5005fe52e10a2f6457814d5516b"
+      "sha256": "3bce50139bc6ba5fa5d552ac91756ed80fd405b3f5c2d2ea969b09f5e67a0c29"
     },
     {
       "path": "sdk/ontology/queries.ts",

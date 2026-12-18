@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-manabi-cert-prep
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.manabicertprepontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-manabi-cert-prep")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5171)
+    (:md/sha256 "13d0a9475c5f92aeac8bf932f81c699cb68efc9d08f8c8b538b3fd8e287cc21c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/bot-approval-design.md")
+    (:md/role :doc)
+    (:md/bytes 6924)
+    (:md/sha256 "21aa34b0ff4b687af0aa209fe00877f7f289a093d0ae4db3c486c6589c407d68"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 10161)
+    (:md/sha256 "095a43597bcae73783df0580eaea00b8eb6eaff5bd8b050d4999f3481011cfee"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/evidence/awai-3432-16kb-insets-20261118/README.md")
+    (:md/role :readme)
+    (:md/bytes 2606)
+    (:md/sha256 "9ad72bc40a005f33b557e9ed22369b5eedb02fa2ed55ea09e81869bddb40ba18"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5862)
+    (:md/sha256 "e3d2472d5fa9c7d6b3f2134a0647158da7cf310d7789ae88f984446980089c7e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "tauri/README.md")
+    (:md/role :readme)
+    (:md/bytes 5432)
+    (:md/sha256 "e265beb9f2506e7840c0da228044bec7845b62b826ea53eb7e2bc925fb3e16e1"))
+
+)

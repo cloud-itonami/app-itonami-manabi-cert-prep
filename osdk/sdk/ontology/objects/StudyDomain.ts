@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CertPrepSession } from './CertPrepSession.js';
 import type { DomainMasteryAttestation } from './DomainMasteryAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +20,26 @@ import type {
 
 export namespace StudyDomain {
   export type PropertyKeys =
-    | 'certPathway'
-    | 'conceptCount'
+    | 'canonicalTargetId'
+    | 'charterGateStatus'
     | 'createdAt'
-    | 'displayTitle'
     | 'domainCode'
-    | 'domainId'
+    | 'domainLabel'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'externalVendorAffiliated'
     | 'governanceStatus'
-    | 'localStateSchema'
-    | 'passRatePredictorEnabled'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly attestations: DomainMasteryAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sessions: CertPrepSession.ObjectSet;
   }
 
@@ -42,15 +47,15 @@ export namespace StudyDomain {
     /**
      *   property status: active
      *
-     *   display name: 'CertPathway'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certPathway: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConceptCount'
+     *   display name: 'CharterGateStatus'
      */
-    readonly conceptCount: $PropType['integer'] | undefined;
+    readonly charterGateStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,21 +65,15 @@ export namespace StudyDomain {
     /**
      *   property status: active
      *
-     *   display name: 'DisplayTitle'
-     */
-    readonly displayTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'DomainCode'
      */
     readonly domainCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainId'
+     *   display name: 'DomainLabel'
      */
-    readonly domainId: $PropType['string'];
+    readonly domainLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +83,15 @@ export namespace StudyDomain {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExternalVendorAffiliated'
+     *   display name: 'ExecutionMode'
      */
-    readonly externalVendorAffiliated: $PropType['boolean'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,15 +101,27 @@ export namespace StudyDomain {
     /**
      *   property status: active
      *
-     *   display name: 'LocalStateSchema'
+     *   display name: 'IsActive'
      */
-    readonly localStateSchema: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassRatePredictorEnabled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passRatePredictorEnabled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +155,16 @@ export interface StudyDomain extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StudyDomain';
-  primaryKeyApiName: 'domainId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StudyDomain.ObjectSet;
     props: StudyDomain.Props;
     linksType: StudyDomain.Links;
     strictProps: StudyDomain.StrictProps;
-    requiredProps: 'domainId';
+    requiredProps: 'entityId';
     apiName: 'StudyDomain';
-    description: 'Knowledge domain within CISA (D1-D5) or CISSP (D1-D8) Common Body of Knowledge under ADR-2605264400 (G15 no pass-rate predictor, G17 no exam-vendor affiliation).';
+    description: 'A registered knowledge domain (e.g., CISA, CISSP) that an adherent may pursue for study.';
     displayName: 'Study Domain';
     icon: {
       type: 'blueprint';
@@ -162,31 +173,33 @@ export interface StudyDomain extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       attestations: $ObjectMetadata.Link<DomainMasteryAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sessions: $ObjectMetadata.Link<CertPrepSession, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'domainId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertPathway'
+       *   display name: 'CanonicalTargetId'
        */
-      certPathway: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConceptCount'
+       *   display name: 'CharterGateStatus'
        */
-      conceptCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      charterGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +209,15 @@ export interface StudyDomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DisplayTitle'
-       */
-      displayTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'DomainCode'
        */
       domainCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainId'
+       *   display name: 'DomainLabel'
        */
-      domainId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      domainLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,15 +227,15 @@ export interface StudyDomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExternalVendorAffiliated'
+       *   display name: 'ExecutionMode'
        */
-      externalVendorAffiliated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,15 +245,27 @@ export interface StudyDomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalStateSchema'
+       *   display name: 'IsActive'
        */
-      localStateSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassRatePredictorEnabled'
+       *   display name: 'OntologyVerificationState'
        */
-      passRatePredictorEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +281,7 @@ export interface StudyDomain extends $ObjectTypeDefinition {
     };
     rid: 'ri.StudyDomain';
     status: 'ACTIVE';
-    titleProperty: 'displayTitle';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +291,7 @@ export const StudyDomain = {
   type: 'object',
   apiName: 'StudyDomain',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'domainId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StudyDomain',

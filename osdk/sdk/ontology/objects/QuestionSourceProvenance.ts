@@ -17,30 +17,51 @@ import type {
 
 export namespace QuestionSourceProvenance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'provenanceId'
+    | 'importMethod'
+    | 'isValidSource'
+    | 'ontologyVerificationState'
+    | 'provenanceChainDepth'
     | 'questionSource'
-    | 'r2PersonalImportBlocked'
-    | 'seedDigestSha256'
-    | 'sessionId'
-    | 'upstreamLexiconCommit'
-    | 'validationDigest'
-    | 'vendorItemReproduced'
-    | 'verifiedAt';
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly sourceSession: $SingleLinkAccessor<CertPrepSession>;
+    readonly session: $SingleLinkAccessor<CertPrepSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -56,9 +77,27 @@ export namespace QuestionSourceProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceId'
+     *   display name: 'ImportMethod'
      */
-    readonly provenanceId: $PropType['string'];
+    readonly importMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsValidSource'
+     */
+    readonly isValidSource: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvenanceChainDepth'
+     */
+    readonly provenanceChainDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,45 +107,27 @@ export namespace QuestionSourceProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'R2PersonalImportBlocked'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly r2PersonalImportBlocked: $PropType['boolean'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedDigestSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly seedDigestSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'UpdatedAt'
      */
-    readonly sessionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UpstreamLexiconCommit'
-     */
-    readonly upstreamLexiconCommit: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VendorItemReproduced'
-     */
-    readonly vendorItemReproduced: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +149,16 @@ export interface QuestionSourceProvenance extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'QuestionSourceProvenance';
-  primaryKeyApiName: 'provenanceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: QuestionSourceProvenance.ObjectSet;
     props: QuestionSourceProvenance.Props;
     linksType: QuestionSourceProvenance.Links;
     strictProps: QuestionSourceProvenance.StrictProps;
-    requiredProps: 'provenanceId';
+    requiredProps: 'entityId';
     apiName: 'QuestionSourceProvenance';
-    description: 'Deterministic provenance proof for synthetic-baien-generated or user-imported-personal-only items confirming zero official vendor past-question reproduction (G16) and R2 import lock.';
+    description: 'Provenance record for a study question, enforcing closed-enum source validation per G16.';
     displayName: 'Question Source Provenance';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,42 @@ export interface QuestionSourceProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      ManabiCertPrepGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceSession: $ObjectMetadata.Link<CertPrepSession, false>;
+      session: $ObjectMetadata.Link<CertPrepSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'provenanceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +218,27 @@ export interface QuestionSourceProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceId'
+       *   display name: 'ImportMethod'
        */
-      provenanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      importMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsValidSource'
+       */
+      isValidSource: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvenanceChainDepth'
+       */
+      provenanceChainDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,49 +248,31 @@ export interface QuestionSourceProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'R2PersonalImportBlocked'
+       *   display name: 'RegistrationTimestamp'
        */
-      r2PersonalImportBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedDigestSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      seedDigestSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'UpdatedAt'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UpstreamLexiconCommit'
-       */
-      upstreamLexiconCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VendorItemReproduced'
-       */
-      vendorItemReproduced: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.QuestionSourceProvenance';
     status: 'ACTIVE';
-    titleProperty: 'provenanceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const QuestionSourceProvenance = {
   type: 'object',
   apiName: 'QuestionSourceProvenance',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'provenanceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.QuestionSourceProvenance',

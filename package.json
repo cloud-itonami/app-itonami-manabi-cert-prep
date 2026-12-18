@@ -12,12 +12,12 @@
   "scripts": {
     "hygiene": "node scripts/hygiene.mts",
     "build": "pnpm --filter manabi-cert-prep-tauri run build",
-    "osdk:build-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology run build:sdk",
-    "osdk:generate": "pnpm --filter @itonami/manabi-cert-prep-ontology run generate:sdk",
-    "osdk:verify-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology run check:sdk",
+    "osdk:build-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology-osdk run build-sdk",
+    "osdk:generate": "pnpm --filter @itonami/manabi-cert-prep-ontology-osdk run generate-sdk",
+    "osdk:verify-sdk": "pnpm --filter @itonami/manabi-cert-prep-ontology-osdk run verify-sdk",
     "osdk:validate": "pnpm run osdk:build-sdk && node osdk/cli.mts validate",
-    "osdk:test": "pnpm --filter @itonami/manabi-cert-prep-ontology run test",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json && pnpm --filter @itonami/manabi-cert-prep-ontology run check:types && pnpm --filter manabi-cert-prep-tauri run check:types",
+    "osdk:test": "pnpm --filter @itonami/manabi-cert-prep-ontology-osdk run test",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json && pnpm --filter @itonami/manabi-cert-prep-ontology-osdk run typecheck && pnpm --filter manabi-cert-prep-tauri run typecheck",
     "test": "vitest run && pnpm --filter manabi-cert-prep-tauri run test",
     "check": "pnpm run hygiene && pnpm run build && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:validate && pnpm run osdk:test && pnpm run test",
     "dev": "wrangler dev"
