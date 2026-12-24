@@ -120,6 +120,15 @@ describe("pricing.json invariants", () => {
     expect(typeof p.phaseGate).toBe("string");
   });
 
+  it("names the licence of this repository and no other (AWAI-4472)", () => {
+    const text = readFileSync(join(PWA_ROOT, "pricing.json"), "utf-8");
+    const declared = (JSON.parse(readFileSync(join(PWA_ROOT, "package.json"), "utf-8")) as { license: string }).license;
+    expect(readFileSync(join(PWA_ROOT, "LICENSE"), "utf-8")).toContain("Apache License");
+    expect(declared).toBe("Apache-2.0");
+    expect([...text.matchAll(/"license": "([^"]*)"/g)].map((m) => m[1])).toEqual([declared]);
+    expect(text).not.toMatch(/Rider/);
+  });
+
   it("no plan is published while any billing gate is unmet", () => {
     const p = readPriceBook();
     const unmet = p.billingGates.filter((g) => !g.met).map((g) => g.id);
