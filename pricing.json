@@ -113,7 +113,7 @@
     },
     {
       "id": "operator-terms",
-      "description": "terms of service and 特定商取引法 disclosure for the operating entity",
+      "description": "terms of service and 特定商取引法 disclosure for the operating entity; until both exist this app is not offered in a store or as an Android app and nobody is charged (docs/business-model.md)",
       "met": false
     },
     {
@@ -141,14 +141,15 @@
       "id": "operator-selfhost",
       "name": "Operator — self-host",
       "status": "free-permanent",
-      "audience": "宗教法人 / study circle running the Worker themselves",
+      "audience": "a group that runs the Worker for its own learners",
       "monthlyBase": 0,
       "pricedDimensions": [],
       "includedLexicons": [
         "com.etzhayyim.manabi.certPrepSession",
         "com.etzhayyim.manabi.domainMasteryAttestation"
       ],
-      "why": "Apache-2.0 + Charter Compliance Rider; the real cost of entry is Council ratification and question provenance, neither of which is payable in money"
+      "license": "Apache-2.0",
+      "why": "the code is free to run under the LICENSE of this repository; the real cost of entry is Council ratification and question provenance, neither of which is payable in money"
     },
     {
       "id": "operator-managed",

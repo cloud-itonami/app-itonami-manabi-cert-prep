@@ -88,7 +88,7 @@ Under `com.etzhayyim.manabi.*`:
 
 ## License
 
-Apache-2.0 with the etzhayyim Charter Compliance Rider v2.0 per ADR-2605192200.
+Apache-2.0. The full text is in `LICENSE`.
 
 ## Divergence from upstream (2026-11-21, JUN-1410)
 

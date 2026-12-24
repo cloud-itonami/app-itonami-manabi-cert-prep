@@ -120,12 +120,15 @@ one is `met: false` today.
    constrains what may be *recorded*, and that is a different claim from what was
    *shown to the learner*.
 5. `operator-terms` — terms of service and 特定商取引法 disclosure for the
-   operating entity
+   operating entity. Neither exists. Until both do, this app is **not offered in
+   a store or as an Android app, and nobody is charged**. Writing them is a
+   decision of the operating entity; this repository does not write them for it
+   (AWAI-4472).
 6. `payment-rail` — a payment rail exists at all
 
 ## Funnel
 
-1. **Fork / self-host** — Apache-2.0 + etzhayyim Charter Compliance Rider v2.0.
+1. **Fork / self-host** — Apache-2.0 (`LICENSE`).
    An operator runs it for one congregation or one study circle. Free, and stays
    free.
 2. **Council ratification** — nothing that answers can be deployed until the R1
